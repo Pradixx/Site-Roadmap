@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Roadmap — Backend Java</title>
+
+  <!-- Fontes -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=DM+Mono:wght@400;500&family=Geist:wght@300;400;500&display=swap"
+    rel="stylesheet"
+  >
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- TOGGLE DE TEMA -->
+  <div class="theme-toggle">
+    <button
+      class="theme-btn active"
+      id="btn-light"
+      onclick="setTheme('light')"
+    >claro</button>
+    <button
+      class="theme-btn"
+      id="btn-dark"
+      onclick="setTheme('dark')"
+    >escuro</button>
+  </div>
+
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="header-left">
+      <h1>Backend Java<br><em>roadmap</em></h1>
+      <p>
+        Trilha de aprendizado com Java + Spring Boot,
+        evoluindo junto ao projeto central.
+        Clique em qualquer tópico para ver o que estudar e o que anotar.
+      </p>
+    </div>
+
+    <div class="project-card">
+      <div class="label">projeto central</div>
+      <div class="name">ConstituiçãoAPI</div>
+      <div class="desc">
+        Plataforma de aprendizado da Constituição Federal.
+        Artigos, quizzes, progresso do usuário.
+      </div>
+    </div>
+  </header>
+
+  <!-- LEGENDA -->
+  <div class="legend">
+    <span class="legend-item">
+      <span class="legend-dot ld-intro"></span> introdução
+    </span>
+    <span class="legend-item">
+      <span class="legend-dot ld-quality"></span> qualidade
+    </span>
+    <span class="legend-item">
+      <span class="legend-dot ld-pro"></span> profissional
+    </span>
+    <span class="legend-item">
+      <span class="legend-dot ld-advanced"></span> avançado
+    </span>
+    <span class="legend-item">
+      <span class="legend-dot ld-new"></span> stack atual
+    </span>
+  </div>
+
+  <!-- ROADMAP (renderizado pelo JS) -->
+  <main class="roadmap" id="roadmap"></main>
+
+  <!-- OVERLAY DO PAINEL -->
+  <div
+    class="detail-overlay"
+    id="overlay"
+    onclick="closePanel()"
+  ></div>
+
+  <!-- PAINEL LATERAL -->
+  <aside class="detail-panel" id="panel">
+    <div class="panel-header">
+      <div class="panel-close-row">
+        <span class="panel-phase-label" id="p-phase"></span>
+        <button class="close-btn" onclick="closePanel()">fechar ×</button>
+      </div>
+      <div class="panel-title" id="p-title"></div>
+    </div>
+    <div class="panel-body" id="p-body"></div>
+  </aside>
+
+  <!-- SCRIPTS -->
+  <script src="data.js"></script>
+  <script src="main.js"></script>
+
+</body>
+</html>
