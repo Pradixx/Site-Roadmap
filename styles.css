@@ -1,0 +1,638 @@
+/* =========================================
+   ROADMAP — BACKEND JAVA
+   styles.css
+   ========================================= */
+
+/* --- RESET --- */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+/* --- TOKENS: CLARO --- */
+:root {
+  --bg:                #f7f6f2;
+  --surface:           #ffffff;
+  --border:            #e2e0d8;
+  --border-hover:      #c8c5b8;
+  --text-primary:      #1a1917;
+  --text-secondary:    #6b6860;
+  --text-muted:        #a8a59e;
+  --connector:         #d0cdc4;
+
+  --project-accent:    #c8553d;
+  --project-bg:        #fdf1ee;
+  --project-border:    #f0c4b8;
+
+  --panel-bg:          #ffffff;
+
+  --node-done:         #2d6a4f;
+  --node-done-bg:      #d8f3dc;
+
+  --tag-bg:            #f0ede6;
+  --tag-text:          #5a5750;
+
+  --highlight-deep:    #4a2040;
+  --highlight-deep-bg: #f5eaf5;
+
+  --badge-intro-bg:    #e8e6e0;
+  --badge-intro-text:  #3a3830;
+  --badge-quality-bg:  #d8f3dc;
+  --badge-quality-text:#2d6a4f;
+  --badge-pro-bg:      #fdf1ee;
+  --badge-pro-text:    #c8553d;
+  --badge-adv-bg:      #ede8f5;
+  --badge-adv-text:    #5a3e8f;
+  --badge-new-border:  #c8c5b8;
+  --badge-new-text:    #a8a59e;
+
+  --shadow-node:       rgba(0, 0, 0, 0.06);
+  --shadow-overlay:    rgba(20, 18, 16, 0.35);
+}
+
+/* --- TOKENS: ESCURO --- */
+[data-theme="dark"] {
+  --bg:                #111110;
+  --surface:           #1c1b19;
+  --border:            #2e2c28;
+  --border-hover:      #4a4740;
+  --text-primary:      #f0ede6;
+  --text-secondary:    #9a9790;
+  --text-muted:        #5a5750;
+  --connector:         #2e2c28;
+
+  --project-accent:    #e8816a;
+  --project-bg:        #211510;
+  --project-border:    #4a2018;
+
+  --panel-bg:          #1c1b19;
+
+  --node-done:         #5ec98a;
+  --node-done-bg:      #0e2a1a;
+
+  --tag-bg:            #252420;
+  --tag-text:          #9a9790;
+
+  --highlight-deep:    #c49fd4;
+  --highlight-deep-bg: #1a0e20;
+
+  --badge-intro-bg:    #2a2820;
+  --badge-intro-text:  #b0ada4;
+  --badge-quality-bg:  #0e2a1a;
+  --badge-quality-text:#5ec98a;
+  --badge-pro-bg:      #211510;
+  --badge-pro-text:    #e8816a;
+  --badge-adv-bg:      #1e1428;
+  --badge-adv-text:    #a07acc;
+  --badge-new-border:  #4a4740;
+  --badge-new-text:    #5a5750;
+
+  --shadow-node:       rgba(0, 0, 0, 0.3);
+  --shadow-overlay:    rgba(0, 0, 0, 0.6);
+}
+
+/* --- BASE --- */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Geist', sans-serif;
+  background: var(--bg);
+  color: var(--text-primary);
+  min-height: 100vh;
+  font-weight: 300;
+  transition: background 0.2s, color 0.2s;
+}
+
+/* --- THEME TOGGLE --- */
+.theme-toggle {
+  position: fixed;
+  top: 1.25rem;
+  right: 1.5rem;
+  z-index: 200;
+  display: flex;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.05em;
+}
+
+.theme-btn {
+  padding: 6px 14px;
+  cursor: pointer;
+  background: transparent;
+  border: none;
+  color: var(--text-muted);
+  transition: all 0.15s;
+  font-family: inherit;
+  font-size: inherit;
+  letter-spacing: inherit;
+}
+
+.theme-btn.active {
+  background: var(--text-primary);
+  color: var(--bg);
+}
+
+.theme-btn:not(.active):hover {
+  color: var(--text-secondary);
+  background: var(--tag-bg);
+}
+
+/* --- HEADER --- */
+.site-header {
+  padding: 3rem 2rem 2rem;
+  max-width: 960px;
+  margin: 0 auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 2rem;
+}
+
+.header-left h1 {
+  font-family: 'Instrument Serif', serif;
+  font-size: 2.8rem;
+  font-weight: 400;
+  line-height: 1.1;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.header-left h1 em {
+  font-style: italic;
+  color: var(--text-secondary);
+}
+
+.header-left p {
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+  max-width: 400px;
+}
+
+.project-card {
+  background: var(--project-bg);
+  border: 1px solid var(--project-border);
+  border-radius: 12px;
+  padding: 1rem 1.25rem;
+  min-width: 220px;
+  flex-shrink: 0;
+}
+
+.project-card .label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--project-accent);
+  margin-bottom: 0.4rem;
+}
+
+.project-card .name {
+  font-family: 'Instrument Serif', serif;
+  font-size: 1.2rem;
+  color: var(--text-primary);
+  margin-bottom: 0.25rem;
+}
+
+.project-card .desc {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+/* --- LEGEND --- */
+.legend {
+  max-width: 960px;
+  margin: 0 auto 2rem;
+  padding: 0 2rem;
+  display: flex;
+  gap: 1.5rem;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+}
+
+.legend-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.ld-intro    { background: var(--badge-intro-text); }
+.ld-quality  { background: var(--node-done); }
+.ld-pro      { background: var(--project-accent); }
+.ld-advanced { background: var(--badge-adv-text); }
+.ld-new      { border: 1.5px dashed var(--text-muted); background: transparent; }
+
+/* --- ROADMAP CONTAINER --- */
+.roadmap {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 0 2rem 6rem;
+}
+
+/* --- PHASE --- */
+.phase {
+  margin-bottom: 3.5rem;
+}
+
+.phase-header {
+  display: flex;
+  align-items: baseline;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid var(--border);
+}
+
+.phase-num {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: var(--text-muted);
+}
+
+.phase-name {
+  font-family: 'Instrument Serif', serif;
+  font-size: 1.3rem;
+  font-weight: 400;
+  color: var(--text-primary);
+}
+
+.phase-project-note {
+  font-size: 0.75rem;
+  color: var(--project-accent);
+  margin-left: auto;
+  font-style: italic;
+}
+
+/* --- PHASE CONNECTOR --- */
+.phase-connector {
+  display: flex;
+  justify-content: center;
+  margin: -1rem 0 1.5rem;
+  position: relative;
+}
+
+.phase-connector::before {
+  content: '';
+  width: 1px;
+  height: 2rem;
+  background: var(--connector);
+  display: block;
+}
+
+.phase-connector .arrow {
+  position: absolute;
+  bottom: 0;
+  font-size: 10px;
+  color: var(--text-muted);
+}
+
+/* --- NODE GRID --- */
+.nodes {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 10px;
+}
+
+/* --- NODE CARD --- */
+.node {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  cursor: pointer;
+  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+  position: relative;
+  user-select: none;
+}
+
+.node:hover {
+  border-color: var(--border-hover);
+  transform: translateY(-1px);
+  box-shadow: 0 4px 16px var(--shadow-node);
+}
+
+.node.active-node {
+  border-color: var(--text-primary);
+  box-shadow: 0 0 0 2px var(--text-primary);
+}
+
+.node-top {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  margin-bottom: 6px;
+}
+
+.node-title {
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+/* --- BADGES --- */
+.node-badge {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.6rem;
+  padding: 2px 6px;
+  border-radius: 4px;
+  white-space: nowrap;
+  flex-shrink: 0;
+  letter-spacing: 0.05em;
+}
+
+.badge-intro {
+  background: var(--badge-intro-bg);
+  color: var(--badge-intro-text);
+}
+
+.badge-quality {
+  background: var(--badge-quality-bg);
+  color: var(--badge-quality-text);
+}
+
+.badge-pro {
+  background: var(--badge-pro-bg);
+  color: var(--badge-pro-text);
+}
+
+.badge-advanced {
+  background: var(--badge-adv-bg);
+  color: var(--badge-adv-text);
+}
+
+.badge-new {
+  background: transparent;
+  color: var(--badge-new-text);
+  border: 1px dashed var(--badge-new-border);
+}
+
+/* --- NODE BODY --- */
+.node-desc {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.node-project-tag {
+  margin-top: 8px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.65rem;
+  color: var(--project-accent);
+  background: var(--project-bg);
+  border-radius: 4px;
+  padding: 2px 6px;
+  font-family: 'DM Mono', monospace;
+}
+
+/* --- OVERLAY --- */
+.detail-overlay {
+  position: fixed;
+  inset: 0;
+  background: var(--shadow-overlay);
+  z-index: 100;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+.detail-overlay.open {
+  opacity: 1;
+  pointer-events: all;
+}
+
+/* --- PANEL --- */
+.detail-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  width: min(500px, 100vw);
+  background: var(--panel-bg);
+  border-left: 1px solid var(--border);
+  z-index: 101;
+  overflow-y: auto;
+  transform: translateX(100%);
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+  display: flex;
+  flex-direction: column;
+}
+
+.detail-panel.open {
+  transform: translateX(0);
+}
+
+.panel-header {
+  padding: 1.5rem 1.5rem 1rem;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  background: var(--panel-bg);
+  z-index: 1;
+}
+
+.panel-close-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.75rem;
+}
+
+.panel-phase-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.close-btn {
+  background: none;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 4px 10px;
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  cursor: pointer;
+  font-family: 'DM Mono', monospace;
+  transition: border-color 0.15s;
+}
+
+.close-btn:hover {
+  border-color: var(--border-hover);
+}
+
+.panel-title {
+  font-family: 'Instrument Serif', serif;
+  font-size: 1.6rem;
+  font-weight: 400;
+  color: var(--text-primary);
+  line-height: 1.2;
+}
+
+/* --- PANEL BODY --- */
+.panel-body {
+  padding: 1.25rem 1.5rem;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.panel-project {
+  background: var(--project-bg);
+  border: 1px solid var(--project-border);
+  border-radius: 8px;
+  padding: 0.875rem 1rem;
+}
+
+.panel-project .plabel {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--project-accent);
+  margin-bottom: 0.4rem;
+}
+
+.panel-project p {
+  font-size: 0.8rem;
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+/* --- PANEL SECTIONS --- */
+.panel-section h3 {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  margin-bottom: 0.75rem;
+}
+
+.study-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.study-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 0.8rem;
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+.study-list li::before {
+  content: '→';
+  color: var(--text-muted);
+  flex-shrink: 0;
+  margin-top: 1px;
+  font-size: 0.7rem;
+}
+
+.deep-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.deep-item {
+  background: var(--highlight-deep-bg);
+  border-radius: 8px;
+  padding: 10px 12px;
+}
+
+.deep-item .di-title {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--text-primary);
+  margin-bottom: 3px;
+}
+
+.deep-item .di-desc {
+  font-size: 0.75rem;
+  color: var(--text-secondary);
+  line-height: 1.5;
+}
+
+.deep-item .di-note {
+  font-size: 0.7rem;
+  color: var(--highlight-deep);
+  font-style: italic;
+  margin-top: 4px;
+}
+
+/* --- TAGS --- */
+.tags-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.stag {
+  font-family: 'DM Mono', monospace;
+  font-size: 0.65rem;
+  padding: 3px 8px;
+  border-radius: 4px;
+  background: var(--tag-bg);
+  color: var(--tag-text);
+}
+
+/* --- RESPONSIVE --- */
+@media (max-width: 640px) {
+  .site-header {
+    flex-direction: column;
+    padding: 2rem 1.25rem 1.5rem;
+  }
+
+  .header-left h1 {
+    font-size: 2rem;
+  }
+
+  .roadmap {
+    padding: 0 1.25rem 4rem;
+  }
+
+  .legend {
+    padding: 0 1.25rem;
+  }
+
+  .nodes {
+    grid-template-columns: 1fr;
+  }
+
+  .detail-panel {
+    width: 100vw;
+  }
+
+  .phase-project-note {
+    display: none;
+  }
+}
