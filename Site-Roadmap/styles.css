@@ -47,7 +47,12 @@
   --badge-new-border:  #c8c5b8;
   --badge-new-text:    #a8a59e;
 
-  --shadow-node:       rgba(0, 0, 0, 0.06);
+  --step-size:         32px;
+  --line-color:        #d0cdc4;
+  --step-bg:           #ffffff;
+  --step-border:       #d0cdc4;
+
+  --shadow-node:       rgba(0, 0, 0, 0.05);
   --shadow-overlay:    rgba(20, 18, 16, 0.35);
 }
 
@@ -88,14 +93,16 @@
   --badge-new-border:  #4a4740;
   --badge-new-text:    #5a5750;
 
-  --shadow-node:       rgba(0, 0, 0, 0.3);
+  --line-color:        #2e2c28;
+  --step-bg:           #1c1b19;
+  --step-border:       #3a3830;
+
+  --shadow-node:       rgba(0, 0, 0, 0.25);
   --shadow-overlay:    rgba(0, 0, 0, 0.6);
 }
 
 /* --- BASE --- */
-html {
-  scroll-behavior: smooth;
-}
+html { scroll-behavior: smooth; }
 
 body {
   font-family: 'Geist', sans-serif;
@@ -147,7 +154,7 @@ body {
 /* --- HEADER --- */
 .site-header {
   padding: 3rem 2rem 2rem;
-  max-width: 960px;
+  max-width: 760px;
   margin: 0 auto;
   display: flex;
   align-items: flex-start;
@@ -173,7 +180,7 @@ body {
   font-size: 0.875rem;
   color: var(--text-secondary);
   line-height: 1.6;
-  max-width: 400px;
+  max-width: 380px;
 }
 
 .project-card {
@@ -181,7 +188,7 @@ body {
   border: 1px solid var(--project-border);
   border-radius: 12px;
   padding: 1rem 1.25rem;
-  min-width: 220px;
+  min-width: 200px;
   flex-shrink: 0;
 }
 
@@ -196,7 +203,7 @@ body {
 
 .project-card .name {
   font-family: 'Instrument Serif', serif;
-  font-size: 1.2rem;
+  font-size: 1.15rem;
   color: var(--text-primary);
   margin-bottom: 0.25rem;
 }
@@ -209,11 +216,11 @@ body {
 
 /* --- LEGEND --- */
 .legend {
-  max-width: 960px;
-  margin: 0 auto 2rem;
+  max-width: 760px;
+  margin: 0 auto 2.5rem;
   padding: 0 2rem;
   display: flex;
-  gap: 1.5rem;
+  gap: 1.25rem;
   align-items: center;
   flex-wrap: wrap;
 }
@@ -222,13 +229,13 @@ body {
   display: flex;
   align-items: center;
   gap: 6px;
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   color: var(--text-secondary);
 }
 
 .legend-dot {
-  width: 10px;
-  height: 10px;
+  width: 9px;
+  height: 9px;
   border-radius: 50%;
   flex-shrink: 0;
 }
@@ -239,76 +246,166 @@ body {
 .ld-advanced { background: var(--badge-adv-text); }
 .ld-new      { border: 1.5px dashed var(--text-muted); background: transparent; }
 
-/* --- ROADMAP CONTAINER --- */
+/* =========================================
+   TIMELINE
+   ========================================= */
+
 .roadmap {
-  max-width: 960px;
+  max-width: 760px;
   margin: 0 auto;
   padding: 0 2rem 6rem;
 }
 
-/* --- PHASE --- */
+/* --- FASE --- */
 .phase {
-  margin-bottom: 3.5rem;
+  margin-bottom: 0;
+  position: relative;
 }
 
+.phase:not(:last-child) {
+  margin-bottom: 2rem;
+}
+
+/* Header da fase */
 .phase-header {
   display: flex;
-  align-items: baseline;
+  align-items: center;
   gap: 1rem;
-  margin-bottom: 1.5rem;
-  padding-bottom: 0.75rem;
-  border-bottom: 1px solid var(--border);
+  padding-bottom: 1.25rem;
+  position: relative;
+  z-index: 1;
+}
+
+/* Marcador circular da fase */
+.phase-marker {
+  width: var(--step-size);
+  height: var(--step-size);
+  border-radius: 50%;
+  background: var(--text-primary);
+  color: var(--bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.68rem;
+  font-weight: 500;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 2;
+}
+
+.phase-header-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
 }
 
 .phase-num {
   font-family: 'DM Mono', monospace;
-  font-size: 0.7rem;
+  font-size: 0.62rem;
   letter-spacing: 0.1em;
   color: var(--text-muted);
+  text-transform: uppercase;
 }
 
 .phase-name {
   font-family: 'Instrument Serif', serif;
-  font-size: 1.3rem;
+  font-size: 1.2rem;
   font-weight: 400;
   color: var(--text-primary);
+  line-height: 1.2;
 }
 
 .phase-project-note {
-  font-size: 0.75rem;
+  font-size: 0.72rem;
   color: var(--project-accent);
   margin-left: auto;
   font-style: italic;
+  white-space: nowrap;
 }
 
-/* --- PHASE CONNECTOR --- */
-.phase-connector {
+/* --- NODES CONTAINER --- */
+.nodes {
+  padding-left: calc(var(--step-size) + 1rem);
   display: flex;
-  justify-content: center;
-  margin: -1rem 0 1.5rem;
+  flex-direction: column;
+  gap: 0;
   position: relative;
 }
 
-.phase-connector::before {
+/* Linha vertical contínua ao longo dos nós */
+.nodes::before {
   content: '';
-  width: 1px;
-  height: 2rem;
-  background: var(--connector);
-  display: block;
-}
-
-.phase-connector .arrow {
   position: absolute;
+  left: calc(var(--step-size) / 2 - 0.5px);
+  top: 0;
   bottom: 0;
-  font-size: 10px;
-  color: var(--text-muted);
+  width: 1px;
+  background: var(--line-color);
+  z-index: 0;
 }
 
-/* --- NODE GRID --- */
-.nodes {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
-  gap: 10px;
+/* Extensão da linha para conectar à próxima fase */
+.phase:not(:last-child) .nodes::after {
+  content: '';
+  position: absolute;
+  left: calc(var(--step-size) / 2 - 0.5px);
+  bottom: -2rem;
+  height: 2rem;
+  width: 1px;
+  background: var(--line-color);
+}
+
+/* Linha do header da fase até os nós */
+.phase-header::after {
+  content: '';
+  position: absolute;
+  left: calc(var(--step-size) / 2 - 0.5px);
+  top: var(--step-size);
+  bottom: 0;
+  width: 1px;
+  background: var(--line-color);
+  z-index: 0;
+}
+
+/* --- NODE ROW --- */
+.node-row {
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  padding: 0.6rem 0;
+  position: relative;
+}
+
+/* Ponto/número de passo na linha */
+.step-marker {
+  width: var(--step-size);
+  height: var(--step-size);
+  border-radius: 50%;
+  background: var(--step-bg);
+  border: 1.5px solid var(--step-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'DM Mono', monospace;
+  font-size: 0.62rem;
+  color: var(--text-muted);
+  flex-shrink: 0;
+  z-index: 1;
+  position: relative;
+  margin-left: calc(-1 * var(--step-size) - 1rem);
+  transition: border-color 0.2s, color 0.2s, background 0.2s;
+}
+
+.node-row:hover .step-marker {
+  border-color: var(--border-hover);
+  color: var(--text-secondary);
+}
+
+.node-row.active-row .step-marker {
+  background: var(--text-primary);
+  border-color: var(--text-primary);
+  color: var(--bg);
 }
 
 /* --- NODE CARD --- */
@@ -318,32 +415,32 @@ body {
   border-radius: 10px;
   padding: 14px 16px;
   cursor: pointer;
-  transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
-  position: relative;
-  user-select: none;
+  transition: border-color 0.2s, box-shadow 0.2s;
+  flex: 1;
+  min-width: 0;
 }
 
 .node:hover {
   border-color: var(--border-hover);
-  transform: translateY(-1px);
-  box-shadow: 0 4px 16px var(--shadow-node);
+  box-shadow: 0 2px 12px var(--shadow-node);
 }
 
-.node.active-node {
+.node-row.active-row .node {
   border-color: var(--text-primary);
   box-shadow: 0 0 0 2px var(--text-primary);
 }
 
+/* Linha do topo do card: título + badge */
 .node-top {
   display: flex;
   align-items: flex-start;
   justify-content: space-between;
   gap: 8px;
-  margin-bottom: 6px;
+  margin-bottom: 5px;
 }
 
 .node-title {
-  font-size: 0.875rem;
+  font-size: 0.9rem;
   font-weight: 500;
   color: var(--text-primary);
   line-height: 1.3;
@@ -360,53 +457,83 @@ body {
   letter-spacing: 0.05em;
 }
 
-.badge-intro {
-  background: var(--badge-intro-bg);
-  color: var(--badge-intro-text);
-}
-
-.badge-quality {
-  background: var(--badge-quality-bg);
-  color: var(--badge-quality-text);
-}
-
-.badge-pro {
-  background: var(--badge-pro-bg);
-  color: var(--badge-pro-text);
-}
-
-.badge-advanced {
-  background: var(--badge-adv-bg);
-  color: var(--badge-adv-text);
-}
-
+.badge-intro    { background: var(--badge-intro-bg);    color: var(--badge-intro-text); }
+.badge-quality  { background: var(--badge-quality-bg);  color: var(--badge-quality-text); }
+.badge-pro      { background: var(--badge-pro-bg);      color: var(--badge-pro-text); }
+.badge-advanced { background: var(--badge-adv-bg);      color: var(--badge-adv-text); }
 .badge-new {
   background: transparent;
   color: var(--badge-new-text);
   border: 1px dashed var(--badge-new-border);
 }
 
-/* --- NODE BODY --- */
+/* Descrição curta */
 .node-desc {
   font-size: 0.75rem;
   color: var(--text-secondary);
   line-height: 1.5;
+  margin-bottom: 10px;
 }
 
+/* Preview dos primeiros tópicos */
+.node-study-preview {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  border-top: 1px solid var(--border);
+  padding-top: 10px;
+  margin-bottom: 8px;
+}
+
+.preview-item {
+  display: flex;
+  align-items: baseline;
+  gap: 6px;
+  font-size: 0.74rem;
+  color: var(--text-secondary);
+  line-height: 1.4;
+}
+
+.preview-item::before {
+  content: '→';
+  color: var(--text-muted);
+  font-size: 0.62rem;
+  flex-shrink: 0;
+}
+
+.preview-more {
+  font-size: 0.68rem;
+  color: var(--text-muted);
+  font-family: 'DM Mono', monospace;
+  padding-left: 16px;
+  margin-top: 1px;
+}
+
+/* Tag do projeto */
 .node-project-tag {
-  margin-top: 8px;
   display: inline-flex;
   align-items: center;
   gap: 4px;
-  font-size: 0.65rem;
+  font-size: 0.64rem;
   color: var(--project-accent);
   background: var(--project-bg);
   border-radius: 4px;
-  padding: 2px 6px;
+  padding: 2px 7px;
   font-family: 'DM Mono', monospace;
 }
 
-/* --- OVERLAY --- */
+/* Hint de clique */
+.node-hint {
+  margin-top: 8px;
+  font-size: 0.67rem;
+  color: var(--text-muted);
+  font-family: 'DM Mono', monospace;
+}
+
+/* =========================================
+   OVERLAY + PAINEL
+   ========================================= */
+
 .detail-overlay {
   position: fixed;
   inset: 0;
@@ -422,7 +549,6 @@ body {
   pointer-events: all;
 }
 
-/* --- PANEL --- */
 .detail-panel {
   position: fixed;
   top: 0;
@@ -479,9 +605,7 @@ body {
   transition: border-color 0.15s;
 }
 
-.close-btn:hover {
-  border-color: var(--border-hover);
-}
+.close-btn:hover { border-color: var(--border-hover); }
 
 .panel-title {
   font-family: 'Instrument Serif', serif;
@@ -491,7 +615,6 @@ body {
   line-height: 1.2;
 }
 
-/* --- PANEL BODY --- */
 .panel-body {
   padding: 1.25rem 1.5rem;
   flex: 1;
@@ -522,7 +645,6 @@ body {
   line-height: 1.6;
 }
 
-/* --- PANEL SECTIONS --- */
 .panel-section h3 {
   font-family: 'DM Mono', monospace;
   font-size: 0.65rem;
@@ -589,7 +711,6 @@ body {
   margin-top: 4px;
 }
 
-/* --- TAGS --- */
 .tags-row {
   display: flex;
   flex-wrap: wrap;
@@ -611,28 +732,10 @@ body {
     flex-direction: column;
     padding: 2rem 1.25rem 1.5rem;
   }
-
-  .header-left h1 {
-    font-size: 2rem;
-  }
-
-  .roadmap {
-    padding: 0 1.25rem 4rem;
-  }
-
-  .legend {
-    padding: 0 1.25rem;
-  }
-
-  .nodes {
-    grid-template-columns: 1fr;
-  }
-
-  .detail-panel {
-    width: 100vw;
-  }
-
-  .phase-project-note {
-    display: none;
-  }
+  .header-left h1 { font-size: 2rem; }
+  .roadmap { padding: 0 1rem 4rem; }
+  .legend { padding: 0 1rem; }
+  .detail-panel { width: 100vw; }
+  .phase-project-note { display: none; }
+  .nodes { padding-left: calc(var(--step-size) + 0.75rem); }
 }
