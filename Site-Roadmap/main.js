@@ -3,13 +3,16 @@
    main.js  —  lógica da aplicação
    ========================================= */
 
+/* Quantos itens de estudo mostrar no card */
+var PREVIEW_COUNT = 3;
+
 
 /* -------------------------
    TEMA CLARO / ESCURO
    ------------------------- */
 
 function setTheme(theme) {
-  const root = document.documentElement;
+  var root = document.documentElement;
 
   if (theme === 'dark') {
     root.setAttribute('data-theme', 'dark');
@@ -24,7 +27,7 @@ function setTheme(theme) {
 }
 
 function loadSavedTheme() {
-  const saved = localStorage.getItem('roadmap-theme');
+  var saved = localStorage.getItem('roadmap-theme');
   if (saved === 'dark') {
     setTheme('dark');
   }
@@ -36,58 +39,103 @@ function loadSavedTheme() {
    ------------------------- */
 
 function renderRoadmap() {
-  const container = document.getElementById('roadmap');
+  var container = document.getElementById('roadmap');
+
+  /* Contador global de passos, contínuo entre fases */
+  var stepCounter = 0;
 
   ROADMAP_DATA.forEach(function(phase, phaseIndex) {
 
-    // Connector entre fases
-    if (phaseIndex > 0) {
-      const connector = document.createElement('div');
-      connector.className = 'phase-connector';
-      connector.innerHTML = '<span class="arrow">↓</span>';
-      container.appendChild(connector);
-    }
-
-    // Bloco da fase
-    const phaseDiv = document.createElement('div');
+    /* Bloco da fase */
+    var phaseDiv = document.createElement('div');
     phaseDiv.className = 'phase';
 
-    // Header da fase
-    phaseDiv.innerHTML =
-      '<div class="phase-header">' +
+    /* Número romano ou etapa abreviada para o marcador */
+    var markerLabel = String(phaseIndex + 1);
+
+    /* Header da fase */
+    var header = document.createElement('div');
+    header.className = 'phase-header';
+    header.innerHTML =
+      '<div class="phase-marker">' + markerLabel + '</div>' +
+      '<div class="phase-header-text">' +
         '<span class="phase-num">' + phase.phase + '</span>' +
         '<span class="phase-name">' + phase.name + '</span>' +
-        '<span class="phase-project-note">' + phase.projectNote + '</span>' +
       '</div>' +
-      '<div class="nodes" id="phase-nodes-' + phaseIndex + '"></div>';
+      '<span class="phase-project-note">' + phase.projectNote + '</span>';
 
-    container.appendChild(phaseDiv);
+    phaseDiv.appendChild(header);
 
-    // Nós da fase
-    const nodesContainer = document.getElementById('phase-nodes-' + phaseIndex);
+    /* Container dos nós */
+    var nodesDiv = document.createElement('div');
+    nodesDiv.className = 'nodes';
+    nodesDiv.id = 'phase-nodes-' + phaseIndex;
 
+    /* Nós */
     phase.nodes.forEach(function(node, nodeIndex) {
-      const nodeEl = document.createElement('div');
-      nodeEl.className = 'node';
-      nodeEl.setAttribute('data-phase', phaseIndex);
-      nodeEl.setAttribute('data-node', nodeIndex);
+      stepCounter++;
+      var currentStep = stepCounter;
 
-      nodeEl.innerHTML =
+      /* Linha da timeline */
+      var row = document.createElement('div');
+      row.className = 'node-row';
+      row.setAttribute('data-phase', phaseIndex);
+      row.setAttribute('data-node', nodeIndex);
+
+      /* Marcador de passo */
+      var stepMarker = document.createElement('div');
+      stepMarker.className = 'step-marker';
+      stepMarker.textContent = currentStep;
+
+      /* Card */
+      var card = document.createElement('div');
+      card.className = 'node';
+
+      /* Preview: primeiros N itens de estudo */
+      var previewHtml = '';
+      if (node.study && node.study.length > 0) {
+        var visibleItems = node.study.slice(0, PREVIEW_COUNT);
+        var remaining = node.study.length - PREVIEW_COUNT;
+
+        previewHtml = '<div class="node-study-preview">';
+        visibleItems.forEach(function(item) {
+          previewHtml += '<div class="preview-item">' + item + '</div>';
+        });
+        if (remaining > 0) {
+          previewHtml += '<div class="preview-more">+ ' + remaining + ' tópicos</div>';
+        }
+        previewHtml += '</div>';
+      }
+
+      /* Tag do projeto */
+      var projectHtml = '';
+      if (node.projectContext) {
+        projectHtml =
+          '<div class="node-project-tag">⬡ ' + node.projectContext + '</div>';
+      }
+
+      card.innerHTML =
         '<div class="node-top">' +
           '<div class="node-title">' + node.title + '</div>' +
           '<span class="node-badge badge-' + node.badge + '">' + node.badgeLabel + '</span>' +
         '</div>' +
         '<div class="node-desc">' + node.desc + '</div>' +
-        (node.projectContext
-          ? '<div class="node-project-tag">⬡ ' + node.projectContext + '</div>'
-          : '');
+        previewHtml +
+        projectHtml +
+        '<div class="node-hint">ver detalhes completos →</div>';
 
-      nodeEl.addEventListener('click', function() {
+      /* Evento de clique */
+      row.addEventListener('click', function() {
         openPanel(phaseIndex, nodeIndex);
       });
 
-      nodesContainer.appendChild(nodeEl);
+      row.appendChild(stepMarker);
+      row.appendChild(card);
+      nodesDiv.appendChild(row);
     });
+
+    phaseDiv.appendChild(nodesDiv);
+    container.appendChild(phaseDiv);
   });
 }
 
@@ -97,19 +145,18 @@ function renderRoadmap() {
    ------------------------- */
 
 function openPanel(phaseIndex, nodeIndex) {
-  const phase = ROADMAP_DATA[phaseIndex];
-  const node = phase.nodes[nodeIndex];
+  var phase = ROADMAP_DATA[phaseIndex];
+  var node = phase.nodes[nodeIndex];
 
-  // Atualizar header do painel
+  /* Header */
   document.getElementById('p-phase').textContent =
     phase.phase + ' — ' + phase.name;
-
   document.getElementById('p-title').textContent = node.title;
 
-  // Montar corpo do painel
-  let html = '';
+  /* Corpo */
+  var html = '';
 
-  // Bloco do projeto
+  /* Bloco do projeto */
   if (node.projectContext) {
     html +=
       '<div class="panel-project">' +
@@ -118,7 +165,7 @@ function openPanel(phaseIndex, nodeIndex) {
       '</div>';
   }
 
-  // O que pesquisar
+  /* O que pesquisar — lista completa */
   html +=
     '<div class="panel-section">' +
       '<h3>O que pesquisar e estudar</h3>' +
@@ -130,7 +177,7 @@ function openPanel(phaseIndex, nodeIndex) {
 
   html += '</ul></div>';
 
-  // O que aprofundar
+  /* O que aprofundar */
   if (node.deep && node.deep.length > 0) {
     html +=
       '<div class="panel-section">' +
@@ -149,7 +196,7 @@ function openPanel(phaseIndex, nodeIndex) {
     html += '</ul></div>';
   }
 
-  // Tags
+  /* Tags */
   html +=
     '<div class="panel-section">' +
       '<h3>Tecnologias e conceitos</h3>' +
@@ -163,19 +210,19 @@ function openPanel(phaseIndex, nodeIndex) {
 
   document.getElementById('p-body').innerHTML = html;
 
-  // Destacar nó ativo
-  document.querySelectorAll('.node').forEach(function(el) {
-    el.classList.remove('active-node');
+  /* Destacar linha ativa */
+  document.querySelectorAll('.node-row').forEach(function(el) {
+    el.classList.remove('active-row');
   });
 
-  const activeNode = document.querySelector(
-    '[data-phase="' + phaseIndex + '"][data-node="' + nodeIndex + '"]'
+  var activeRow = document.querySelector(
+    '.node-row[data-phase="' + phaseIndex + '"][data-node="' + nodeIndex + '"]'
   );
-  if (activeNode) {
-    activeNode.classList.add('active-node');
+  if (activeRow) {
+    activeRow.classList.add('active-row');
   }
 
-  // Abrir painel
+  /* Abrir */
   document.getElementById('overlay').classList.add('open');
   document.getElementById('panel').classList.add('open');
 }
@@ -184,8 +231,8 @@ function closePanel() {
   document.getElementById('overlay').classList.remove('open');
   document.getElementById('panel').classList.remove('open');
 
-  document.querySelectorAll('.node').forEach(function(el) {
-    el.classList.remove('active-node');
+  document.querySelectorAll('.node-row').forEach(function(el) {
+    el.classList.remove('active-row');
   });
 }
 
