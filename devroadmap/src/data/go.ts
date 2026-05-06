@@ -1,0 +1,478 @@
+import { Phase } from './types';
+
+export const goPhases: Phase[] = [
+  {
+    phase: 'Etapa 1',
+    name: 'Fundamentos Go',
+    projectNote: 'Aprender a pensar em Go antes de qualquer framework',
+    nodes: [
+      {
+        title: 'Go básico',
+        badge: 'intro',
+        badgeLabel: 'introdução',
+        desc: 'Tipos, funções, controle de fluxo, ponteiros',
+        projectContext: 'Escrever utilitários de linha de comando em Go',
+        study: [
+          'Tipos básicos: int, float64, string, bool, byte, rune',
+          'Variáveis: var, :=, zero values',
+          'Funções: múltiplos retornos, variádicas, defer',
+          'Controle de fluxo: if/else, for, switch, range',
+          'Ponteiros: & e * — quando e por que usar',
+          'Arrays vs Slices vs Maps — diferenças fundamentais',
+          'Closures em Go',
+        ],
+        deep: [
+          {
+            title: 'Zero values — design intencional',
+            desc: 'Toda variável em Go tem um zero value: 0 para números, "" para string, false para bool, nil para ponteiros/slices/maps.',
+            note: 'Elimina undefined behavior. Código Go nunca tem "variável não inicializada". Aprender a usar zero values a seu favor.',
+          },
+          {
+            title: 'Slices vs Arrays',
+            desc: 'Array tem tamanho fixo (parte do tipo). Slice é referência para array subjacente com len e cap. Slices são o padrão.',
+            note: 'Anotar: append() pode realocar o array subjacente. Compartilhar slice sem cópia pode causar bugs. Usar copy() quando necessário.',
+          },
+        ],
+        tags: ['Go', 'Ponteiros', 'Slices', 'Maps', 'defer', 'Zero values'],
+      },
+      {
+        title: 'Structs e interfaces',
+        badge: 'intro',
+        badgeLabel: 'introdução',
+        desc: 'Tipos customizados, composição, duck typing',
+        projectContext: 'Modelar domínio da aplicação com structs',
+        study: [
+          'Struct: definição, embedding (composição)',
+          'Methods: value receiver vs pointer receiver',
+          'Interfaces implícitas — duck typing',
+          'Interface{} e any — tipo vazio e type assertions',
+          'Interfaces pequenas: io.Reader, io.Writer, fmt.Stringer',
+          'Erros como interface: error, errors.New(), fmt.Errorf()',
+        ],
+        deep: [
+          {
+            title: 'Interfaces implícitas — filosofia Go',
+            desc: 'Não declarar que um tipo implementa uma interface. Se tem os métodos, implementa. Desacoplamento máximo.',
+            note: 'Diferente de Java/TS com implements. Permite adicionar interface retroativamente sem tocar no tipo existente.',
+          },
+          {
+            title: 'Value receiver vs pointer receiver',
+            desc: 'Value receiver: cópia do struct. Pointer receiver: modifica o original. Consistência: se um método modifica, todos usam ponteiro.',
+            note: 'Regra prática: structs grandes → sempre pointer receiver (evita cópia). Structs imutáveis simples → value receiver.',
+          },
+        ],
+        tags: ['Structs', 'Interfaces', 'Embedding', 'Methods', 'duck typing'],
+      },
+      {
+        title: 'Tratamento de erros em Go',
+        badge: 'intro',
+        badgeLabel: 'introdução',
+        desc: 'Erros explícitos, wrapping, sentinel errors',
+        projectContext: 'Propagar e enriquecer erros na cadeia de chamadas',
+        study: [
+          'Retornar error como segundo valor — padrão Go',
+          'errors.New() e fmt.Errorf() com %w para wrapping',
+          'errors.Is() e errors.As() para inspecionar erros',
+          'Sentinel errors: var ErrNotFound = errors.New("not found")',
+          'Custom error types com campos adicionais',
+          'Quando usar panic vs error',
+        ],
+        deep: [
+          {
+            title: 'Error wrapping com %w',
+            desc: 'fmt.Errorf("context: %w", err) preserva o erro original. errors.Is() e errors.As() conseguem percorrer a cadeia.',
+            note: 'Padrão: cada camada adiciona contexto. "db: query user: pq: no rows". Mensagem de erro conta a história da falha.',
+          },
+          {
+            title: 'panic vs error — linha clara',
+            desc: 'panic: bugs do programador (index out of range, nil dereference). error: falhas esperadas de runtime (IO, rede, validação).',
+            note: 'Regra: nunca usar panic para fluxo de controle normal. recover() só em pontos de entrada (HTTP handler, goroutine raiz).',
+          },
+        ],
+        tags: ['error', 'errors.Is', 'errors.As', '%w', 'Sentinel errors', 'panic'],
+      },
+      {
+        title: 'Go modules e tooling',
+        badge: 'intro',
+        badgeLabel: 'introdução',
+        desc: 'go.mod, go.sum, fmt, vet, test',
+        projectContext: 'Configurar projeto com Go modules desde o início',
+        study: [
+          'go mod init, go get, go mod tidy',
+          'go.mod e go.sum — dependências e checksums',
+          'go fmt — formatação automática (obrigatória)',
+          'go vet — análise estática nativa',
+          'golangci-lint — meta-linter para qualidade',
+          'go build, go run, go install',
+          'GOPATH, GOROOT, GOMODCACHE — variáveis de ambiente',
+        ],
+        deep: [
+          {
+            title: 'go fmt — não é opcional',
+            desc: 'A comunidade Go usa go fmt sem exceção. Não há debate de estilo como em Python/JS. CI deve rejeitar código não formatado.',
+            note: 'Anotar: goimports = go fmt + organização de imports. Editor deve rodar goimports ao salvar. Sem configuração, sem discussão.',
+          },
+        ],
+        tags: ['Go modules', 'go fmt', 'go vet', 'golangci-lint', 'go.mod'],
+      },
+    ],
+  },
+
+  {
+    phase: 'Etapa 2',
+    name: 'APIs REST com Gin/Chi',
+    projectNote: 'API robusta com roteamento, validação e banco',
+    nodes: [
+      {
+        title: 'Gin framework',
+        badge: 'intro',
+        badgeLabel: 'introdução',
+        desc: 'Rotas, middlewares, JSON binding',
+        projectContext: 'CRUD com Gin, binding de JSON e error handling',
+        study: [
+          'gin.Engine: GET, POST, PUT, DELETE, Group',
+          'Context: c.JSON(), c.Bind(), c.ShouldBind(), c.Param()',
+          'Middleware: gin.Logger(), gin.Recovery(), custom',
+          'ShouldBindJSON e validação com struct tags',
+          'RouterGroup para versionamento de API (/v1)',
+          'gin.H{} como atalho para map[string]any',
+        ],
+        deep: [
+          {
+            title: 'Gin vs Chi vs net/http puro',
+            desc: 'net/http: stdlib, zero deps, verboso. Chi: leve, middleware-friendly, sem magic. Gin: mais features, mais downloads, opinionado.',
+            note: 'Para APIs simples: Chi com sqlx. Para APIs maiores com muita estrutura: Gin. stdlib é sempre uma opção válida.',
+          },
+        ],
+        tags: ['Gin', 'Router', 'Middleware', 'Binding', 'Context'],
+      },
+      {
+        title: 'Chi router',
+        badge: 'intro',
+        badgeLabel: 'introdução',
+        desc: 'Router idiomático, middleware, padrão stdlib',
+        projectContext: 'API com Chi e middleware de auth customizado',
+        study: [
+          'chi.NewRouter() e rotas: Get, Post, Put, Delete',
+          'chi.URLParam() para parâmetros de rota',
+          'Middleware: chi.Use(), chi/middleware package',
+          'Subrouters com r.Route()',
+          'Context do Go: r.Context(), context.WithValue()',
+          'Compatibilidade com net/http: HandlerFunc',
+        ],
+        deep: [
+          {
+            title: 'Chi e o padrão net/http',
+            desc: 'Chi é 100% compatível com net/http. Qualquer handler http.HandlerFunc funciona sem adapter.',
+            note: 'Vantagem: sem vendor lock-in. Mudar de Chi para outro router não exige reescrever os handlers.',
+          },
+        ],
+        tags: ['Chi', 'net/http', 'Subrouters', 'Middleware', 'Context'],
+      },
+      {
+        title: 'SQL com sqlx e pgx',
+        badge: 'intro',
+        badgeLabel: 'introdução',
+        desc: 'Queries tipadas, pool de conexões, migrations',
+        projectContext: 'CRUD no PostgreSQL com sqlx e migrations com goose',
+        study: [
+          'database/sql — interface padrão Go',
+          'sqlx: StructScan, Get, Select — mapear rows em structs',
+          'pgx — driver PostgreSQL performático com pool nativo',
+          'Connection pool: MaxOpenConns, MaxIdleConns, ConnMaxLifetime',
+          'Transações: db.Begin(), tx.Commit(), tx.Rollback()',
+          'goose ou migrate para migrations',
+          'sqlc — gerar código Go tipado a partir de SQL',
+        ],
+        deep: [
+          {
+            title: 'sqlc — SQL como fonte da verdade',
+            desc: 'Escrever SQL puro em .sql, sqlc gera funções Go tipadas. Sem ORM, sem magia, sem N+1 acidental.',
+            note: 'Workflow: escrever query SQL → sqlc generate → usar função gerada com tipos corretos. SQL otimizado, Go tipado.',
+          },
+          {
+            title: 'Pool de conexões em Go',
+            desc: 'database/sql tem pool nativo. Configurar: MaxOpenConns (CPU * 2-4), MaxIdleConns, ConnMaxLifetime para evitar conexões stale.',
+            note: 'Anotar: pooling mal configurado causa timeout e "too many connections". Medir com métricas do pool em produção.',
+          },
+        ],
+        tags: ['sqlx', 'pgx', 'sqlc', 'migrations', 'goose', 'Connection Pool'],
+      },
+      {
+        title: 'Validação e serialização',
+        badge: 'intro',
+        badgeLabel: 'introdução',
+        desc: 'struct tags, validator, JSON customizado',
+        projectContext: 'Validar requests e serializar responses com precisão',
+        study: [
+          'Struct tags: json:"name,omitempty", validate:"required,min=1"',
+          'go-playground/validator para validação de structs',
+          'Customizar JSON: MarshalJSON(), UnmarshalJSON()',
+          'encoding/json: Marshal, Unmarshal, Decoder, Encoder',
+          'Tipos customizados para UUID, datas, enums',
+          'Diferença entre omitempty e ponteiro para zero value',
+        ],
+        deep: [
+          {
+            title: 'omitempty vs ponteiro — zero value problem',
+            desc: 'omitempty omite false, 0, "". Mas às vezes 0 ou false são valores válidos. Usar *int, *bool para distinguir zero de ausente.',
+            note: 'Padrão em APIs: campos opcionais em updates usam ponteiro. Nil = não enviado. Zero value = enviado explicitamente.',
+          },
+        ],
+        tags: ['struct tags', 'validator', 'encoding/json', 'omitempty', 'MarshalJSON'],
+      },
+    ],
+  },
+
+  {
+    phase: 'Etapa 3',
+    name: 'Qualidade e testes',
+    projectNote: 'API confiável com testes idiomáticos em Go',
+    nodes: [
+      {
+        title: 'Testing package nativo',
+        badge: 'quality',
+        badgeLabel: 'qualidade',
+        desc: 'go test, tabela de testes, helpers',
+        projectContext: 'Testar lógica de negócio e handlers HTTP',
+        study: [
+          'testing.T: t.Run(), t.Error(), t.Fatal(), t.Helper()',
+          'Table-driven tests — padrão idiomático Go',
+          'Subtest com t.Run() para organização',
+          'httptest.NewRecorder() e httptest.NewServer()',
+          'Testing com banco: schema em memória ou TestContainers',
+          'go test -race para detectar race conditions',
+        ],
+        deep: [
+          {
+            title: 'Table-driven tests — idioma Go',
+            desc: 'Slice de structs com input e expected. Loop com t.Run() para cada caso. Um único test function, múltiplos cenários.',
+            note: 'Padrão da stdlib do Go. Ler código do próprio Go (src/strings/) para ver o padrão em ação. Aprender com o mestre.',
+          },
+          {
+            title: '-race flag — detector de race conditions',
+            desc: 'go test -race instrumenta o código para detectar acesso concorrente sem sincronização. Sempre rodar no CI.',
+            note: 'Race conditions são silenciosas — não falham sempre. -race as detecta em tempo de execução. ~2x mais lento, mas vale.',
+          },
+        ],
+        tags: ['testing', 'Table-driven tests', 'httptest', 'go test -race', 't.Run'],
+      },
+      {
+        title: 'Benchmarks e profiling',
+        badge: 'quality',
+        badgeLabel: 'qualidade',
+        desc: 'Medir performance, pprof, flamegraph',
+        projectContext: 'Identificar e eliminar gargalos de performance',
+        study: [
+          'testing.B: b.N, b.ResetTimer(), b.ReportAllocs()',
+          'go test -bench=. -benchmem',
+          'pprof: CPU profile, memory profile, goroutine profile',
+          'go tool pprof e web UI',
+          'Flamegraph para visualizar onde o tempo é gasto',
+          'escape analysis: go build -gcflags="-m"',
+        ],
+        deep: [
+          {
+            title: 'pprof — profiling em produção',
+            desc: 'net/http/pprof expõe /debug/pprof em HTTP. Coletar perfil de produção sem reiniciar. go tool pprof analisa.',
+            note: 'Nunca expor /debug/pprof sem autenticação. Anotar: CPU profile = onde tempo é gasto. Heap profile = onde memória é alocada.',
+          },
+        ],
+        tags: ['Benchmark', 'pprof', 'Flamegraph', 'escape analysis', 'performance'],
+      },
+      {
+        title: 'Mocking e testify',
+        badge: 'quality',
+        badgeLabel: 'qualidade',
+        desc: 'Interfaces para mocks, testify/assert',
+        projectContext: 'Testar handlers sem banco com interfaces mockadas',
+        study: [
+          'testify/assert e testify/require — assertions legíveis',
+          'Mocking manual com interfaces — padrão idiomático',
+          'gomock ou mockery para gerar mocks automaticamente',
+          'Diferença entre assert (continua) e require (para no erro)',
+          'testify/suite para organizar testes com setup',
+          'Injeção de dependência via interface para testabilidade',
+        ],
+        deep: [
+          {
+            title: 'Interfaces para testabilidade — o padrão Go',
+            desc: 'Definir interface para qualquer dependência externa (banco, HTTP, clock). Injetar no struct. Em teste, injetar fake/mock.',
+            note: 'Não precisa de biblioteca de mock se a interface é simples. Fake struct implementando a interface é mais explícito.',
+          },
+        ],
+        tags: ['testify', 'gomock', 'mockery', 'Interfaces', 'Injeção de dependência'],
+      },
+    ],
+  },
+
+  {
+    phase: 'Etapa 4',
+    name: 'Cloud Native',
+    projectNote: 'API Go em containers e pipelines de CI/CD',
+    nodes: [
+      {
+        title: 'Docker para Go',
+        badge: 'pro',
+        badgeLabel: 'profissional',
+        desc: 'Imagem mínima, multi-stage, scratch',
+        projectContext: 'Imagem de produção com menos de 20MB',
+        study: [
+          'Multi-stage: builder (golang:alpine) + runner (alpine ou scratch)',
+          'CGO_ENABLED=0 para binário estático',
+          'Imagem scratch — zero dependências, só o binário',
+          'GOFLAGS=-trimpath para binário reproducível',
+          'docker-compose com app, postgres, redis',
+          'Health check via /health endpoint',
+        ],
+        deep: [
+          {
+            title: 'Imagem scratch em Go',
+            desc: 'Go compila para binário estático (CGO_ENABLED=0). Imagem FROM scratch tem só o binário: ~5-20MB vs ~300MB com ubuntu.',
+            note: 'Vantagem única de Go sobre JVM e Node: binário standalone. Menor superfície de ataque, deploy mais rápido.',
+          },
+        ],
+        tags: ['Docker', 'scratch', 'Multi-stage', 'CGO_ENABLED', 'Binário estático'],
+      },
+      {
+        title: 'Kubernetes para Go',
+        badge: 'new',
+        badgeLabel: 'stack atual',
+        desc: 'Deploy, HPA, probes, configuração',
+        projectContext: 'Deployment com rollout automático e health checks',
+        study: [
+          'Deployment: replicas, rolling update, rollback',
+          'Service: ClusterIP, NodePort, LoadBalancer',
+          'ConfigMap e Secret para configuração',
+          'Liveness e Readiness probes via /health',
+          'HPA com métricas de CPU/memória',
+          'Resource requests e limits — para agendamento correto',
+        ],
+        deep: [
+          {
+            title: 'Requests vs Limits em K8s',
+            desc: 'Request: mínimo garantido para agendamento. Limit: máximo que o container pode usar. Pod sem request pode ser evicted.',
+            note: 'Boa prática: definir sempre requests e limits. Go usa menos memória que JVM — ajustar limits com base em métricas reais.',
+          },
+        ],
+        tags: ['Kubernetes', 'Deployment', 'HPA', 'Probes', 'ConfigMap', 'Limits'],
+      },
+      {
+        title: 'CI/CD com GitHub Actions',
+        badge: 'new',
+        badgeLabel: 'stack atual',
+        desc: 'Pipeline de test, lint, build e deploy',
+        projectContext: 'Push na main → testes → Docker → deploy automático',
+        study: [
+          'Go cache no pipeline: actions/cache para GOPATH',
+          'golangci-lint no CI',
+          'go test -race -cover no pipeline',
+          'Build multi-plataforma: GOOS, GOARCH',
+          'Build e push da imagem Docker',
+          'Deploy para K8s com kubectl ou Helm',
+        ],
+        deep: [
+          {
+            title: 'Cross-compilation em Go',
+            desc: 'GOOS=linux GOARCH=amd64 go build compila para Linux em qualquer máquina. Nativo da linguagem, sem toolchain extra.',
+            note: 'Útil para: build no Mac, deploy no Linux. GitHub Actions já roda em Linux — mas cross-compilation é útil para distribuir binários.',
+          },
+        ],
+        tags: ['GitHub Actions', 'golangci-lint', 'Cross-compilation', 'CI/CD', 'Helm'],
+      },
+    ],
+  },
+
+  {
+    phase: 'Etapa 5',
+    name: 'Concorrência e performance',
+    projectNote: 'Aproveitar o modelo de concorrência único de Go',
+    nodes: [
+      {
+        title: 'Goroutines e channels',
+        badge: 'advanced',
+        badgeLabel: 'avançado',
+        desc: 'Modelo CSP, comunicação por channels',
+        projectContext: 'Processar múltiplas requisições externas em paralelo',
+        study: [
+          'Goroutines: go func() — criação e custo (~2KB stack)',
+          'Channels: make(chan T), send e receive, blocking',
+          'Buffered channels: make(chan T, n) — não bloqueia até cheio',
+          'select statement — multiplex de channels',
+          'Fan-out e Fan-in patterns',
+          'done channel para cancelamento',
+          'context.Context para propagação de cancelamento',
+        ],
+        deep: [
+          {
+            title: 'CSP — Communicating Sequential Processes',
+            desc: 'Filosofia Go: não compartilhar memória para comunicar, comunicar para compartilhar memória. Channels como pipes entre goroutines.',
+            note: "Anotar: 'Do not communicate by sharing memory; instead, share memory by communicating.' — Go proverb.",
+          },
+          {
+            title: 'Goroutine leak — o bug silencioso',
+            desc: 'Goroutine que nunca termina. Causas: channel sem reader, select sem default, context não cancelado.',
+            note: 'Usar goleak em testes para detectar leaks. Em produção: expor /debug/pprof e monitorar goroutine count.',
+          },
+        ],
+        tags: ['Goroutines', 'Channels', 'select', 'context', 'CSP', 'Fan-out'],
+      },
+      {
+        title: 'Sync e mutexes',
+        badge: 'advanced',
+        badgeLabel: 'avançado',
+        desc: 'Primitivas de sincronização, sync.Map, WaitGroup',
+        projectContext: 'Cache in-memory thread-safe para a API',
+        study: [
+          'sync.Mutex e sync.RWMutex — lock/unlock',
+          'sync.WaitGroup — esperar grupo de goroutines',
+          'sync.Once — inicializar uma vez',
+          'sync.Map — mapa concorrente (casos específicos)',
+          'atomic operations: sync/atomic',
+          'Quando usar mutex vs channel',
+        ],
+        deep: [
+          {
+            title: 'Mutex vs Channel — a escolha certa',
+            desc: 'Mutex: proteger estado compartilhado. Channel: comunicar dados entre goroutines. Não substituir um pelo outro.',
+            note: 'Regra Go: se é passagem de dados → channel. Se é acesso a estado → mutex. Misturar mal causa deadlock.',
+          },
+          {
+            title: 'sync.RWMutex para leitura intensiva',
+            desc: 'RLock() permite leituras concorrentes. Lock() bloqueia tudo. Para cache com muitas leituras e poucas escritas.',
+            note: 'Anotar: RWMutex é mais complexo que Mutex. Usar só quando leituras superam escritas significativamente.',
+          },
+        ],
+        tags: ['sync.Mutex', 'sync.RWMutex', 'WaitGroup', 'sync.Once', 'atomic'],
+      },
+      {
+        title: 'Performance e otimização',
+        badge: 'advanced',
+        badgeLabel: 'avançado',
+        desc: 'Alocações, GC, pool de objetos',
+        projectContext: 'Otimizar hot path da API com baixa latência',
+        study: [
+          'strings.Builder para concatenação eficiente',
+          'sync.Pool para reutilizar objetos e reduzir GC pressure',
+          'Evitar alocações desnecessárias em loops',
+          'Preallocar slices: make([]T, 0, capacidade)',
+          'Escape analysis: variável escapa para heap ou fica na stack',
+          'Go GC tuning: GOGC e GOMEMLIMIT',
+        ],
+        deep: [
+          {
+            title: 'sync.Pool — reutilização de objetos',
+            desc: 'Pool guarda objetos para reutilização. Reduz pressão no GC. Usado internamente pelo encoding/json e net/http.',
+            note: 'Anotar: Get() pode retornar nil. Sempre verificar e inicializar. Put() depois do uso. Não guardar estado entre usos.',
+          },
+          {
+            title: 'GOMEMLIMIT — Go 1.19+',
+            desc: 'Define limite de memória para o runtime. GC passa a rodar mais agressivamente perto do limite. Evita OOM.',
+            note: 'Padrão em containers: GOMEMLIMIT=90% do limite do container. Junto com GOGC=off pode ser mais eficiente.',
+          },
+        ],
+        tags: ['sync.Pool', 'GC', 'Escape analysis', 'strings.Builder', 'GOMEMLIMIT'],
+      },
+    ],
+  },
+];
