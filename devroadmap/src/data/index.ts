@@ -7,8 +7,8 @@ export const roadmaps: RoadmapMeta[] = [
     description: 'Trilha de aprendizado para desenvolvimento backend com Java',
     area: 'backend',
     color: '#E76F00',
-    totalPhases: 0,
-    totalNodes: 0,
+    totalPhases: 7,
+    totalNodes: 28,
   },
   {
     id: 'node',
@@ -16,8 +16,8 @@ export const roadmaps: RoadmapMeta[] = [
     description: 'Trilha de aprendizado para desenvolvimento backend com Node.js',
     area: 'backend',
     color: '#3D9970',
-    totalPhases: 0,
-    totalNodes: 0,
+    totalPhases: 6,
+    totalNodes: 20,
   },
   {
     id: 'python',
@@ -25,8 +25,8 @@ export const roadmaps: RoadmapMeta[] = [
     description: 'Trilha de aprendizado para desenvolvimento backend com Python',
     area: 'backend',
     color: '#3B7FCC',
-    totalPhases: 0,
-    totalNodes: 0,
+    totalPhases: 6,
+    totalNodes: 20,
   },
   {
     id: 'go',
@@ -34,7 +34,7 @@ export const roadmaps: RoadmapMeta[] = [
     description: 'Trilha de aprendizado para desenvolvimento backend com Go',
     area: 'backend',
     color: '#00ACD7',
-    totalPhases: 0,
-    totalNodes: 0,
+    totalPhases: 5,
+    totalNodes: 17,
   },
 ];
