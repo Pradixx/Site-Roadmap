@@ -1,0 +1,538 @@
+import { Phase } from './types';
+
+export const pythonPhases: Phase[] = [
+  {
+    phase: 'Etapa 1',
+    name: 'Fundamentos Python 3.11+',
+    projectNote: 'Dominar a linguagem antes de qualquer framework',
+    nodes: [
+      {
+        title: 'Python moderno (3.11+)',
+        badge: 'intro',
+        badgeLabel: 'introdução',
+        desc: 'Tipos, comprehensions, dataclasses, match',
+        projectContext: 'Usar type hints e dataclasses em todo o projeto',
+        study: [
+          'Type hints: str, int, list[str], dict[str, Any], Optional, Union',
+          'List/dict/set comprehensions e generator expressions',
+          'Dataclasses: @dataclass, field(), frozen=True',
+          'match statement (Python 3.10+) — pattern matching',
+          'Walrus operator := e novidades de 3.11+',
+          'f-strings avançados e formatação',
+          'Unpacking: *, ** em funções e atribuições',
+        ],
+        deep: [
+          {
+            title: 'Type hints — anotação vs runtime',
+            desc: 'Python não valida tipos em runtime por padrão. Type hints são para o type checker (mypy, pyright) e para documentação.',
+            note: 'Usar from __future__ import annotations para avaliação lazy de anotações. Melhor compatibilidade entre versões.',
+          },
+          {
+            title: 'Dataclass vs NamedTuple vs TypedDict',
+            desc: 'Dataclass: mutável, métodos customizáveis. NamedTuple: imutável, indexável. TypedDict: dict com tipos, para dicts externos.',
+            note: 'Para DTOs de API: TypedDict ou Pydantic BaseModel. Para lógica interna: dataclass frozen=True.',
+          },
+        ],
+        tags: ['Python 3.11', 'Type Hints', 'Dataclasses', 'match', 'Comprehensions'],
+      },
+      {
+        title: 'Tipagem estática com mypy/pyright',
+        badge: 'intro',
+        badgeLabel: 'introdução',
+        desc: 'Type checker, generics, protocols',
+        projectContext: 'Configurar pyright no projeto e eliminar Any implícito',
+        study: [
+          'mypy vs pyright — diferenças e configuração',
+          'Generic types: TypeVar, Generic[T]',
+          'Protocol — duck typing com verificação estática',
+          'Literal types e TypeGuard',
+          'Overload para múltiplas assinaturas',
+          'pyproject.toml ou mypy.ini — configuração strict',
+        ],
+        deep: [
+          {
+            title: 'Protocol vs ABC — duck typing com tipos',
+            desc: 'Protocol define interface estrutural (sem herança). ABC define interface nominal (herança explícita).',
+            note: 'Prefira Protocol: mais flexível, não exige modificar classes existentes. Ideal para code genérico e extensível.',
+          },
+        ],
+        tags: ['mypy', 'pyright', 'TypeVar', 'Protocol', 'Generic'],
+      },
+      {
+        title: 'Async Python',
+        badge: 'intro',
+        badgeLabel: 'introdução',
+        desc: 'asyncio, coroutines, tasks, event loop',
+        projectContext: 'I/O assíncrono em chamadas externas da API',
+        study: [
+          'asyncio: event loop, coroutine, await, async def',
+          'asyncio.gather() para paralelismo de I/O',
+          'asyncio.create_task() — rodar em background',
+          'async context managers e async iterators',
+          'Diferença entre CPU-bound e I/O-bound',
+          'httpx para HTTP async, aiofiles para I/O de arquivo',
+        ],
+        deep: [
+          {
+            title: 'GIL e paralelismo em Python',
+            desc: 'GIL impede paralelismo CPU real com threads. asyncio resolve I/O. multiprocessing para CPU-bound.',
+            note: 'Regra: I/O (banco, HTTP, arquivo) → asyncio. CPU pesado (ML, compressão) → ProcessPoolExecutor.',
+          },
+          {
+            title: 'asyncio.gather() vs asyncio.wait()',
+            desc: 'gather() retorna resultados na ordem das tasks. wait() retorna sets de done/pending, mais controle.',
+            note: 'Anotar: gather() propaga exceptions por padrão. Com return_exceptions=True coleta erros sem cancelar as demais.',
+          },
+        ],
+        tags: ['asyncio', 'async/await', 'gather', 'I/O bound', 'GIL'],
+      },
+      {
+        title: 'Gerenciamento de dependências',
+        badge: 'intro',
+        badgeLabel: 'introdução',
+        desc: 'Poetry, virtualenv, pyproject.toml',
+        projectContext: 'Configurar projeto com Poetry e ambientes isolados',
+        study: [
+          'virtualenv e venv — ambientes isolados',
+          'Poetry: pyproject.toml, poetry.lock, grupos de dependências',
+          'Separar dev, test e prod dependencies',
+          'pip-tools como alternativa minimalista',
+          'Semantic versioning e pinning de versões',
+          'Publicar pacote no PyPI (conceito)',
+        ],
+        deep: [
+          {
+            title: 'Poetry vs pip + requirements.txt',
+            desc: 'Poetry resolve dependências transitivas e mantém lock file. requirements.txt é manual e propenso a conflitos.',
+            note: 'Anotar: poetry.lock deve ser commitado. pyproject.toml é o padrão moderno (PEP 517/518). Migrar de setup.py.',
+          },
+        ],
+        tags: ['Poetry', 'pyproject.toml', 'virtualenv', 'pip', 'lockfile'],
+      },
+    ],
+  },
+
+  {
+    phase: 'Etapa 2',
+    name: 'APIs com FastAPI',
+    projectNote: 'API moderna, tipada e documentada automaticamente',
+    nodes: [
+      {
+        title: 'FastAPI — fundamentos',
+        badge: 'intro',
+        badgeLabel: 'introdução',
+        desc: 'Rotas, path params, query params, async',
+        projectContext: 'CRUD de recursos com FastAPI e tipagem completa',
+        study: [
+          'FastAPI: app, router, @app.get(), @app.post()',
+          'Path parameters e query parameters tipados',
+          'Response model — Pydantic para serialização',
+          'Async endpoints com async def',
+          'APIRouter para modularizar rotas',
+          'Status codes com status.HTTP_201_CREATED etc.',
+        ],
+        deep: [
+          {
+            title: 'FastAPI vs Flask vs Django REST',
+            desc: 'FastAPI: async-first, validação automática, OpenAPI nativo. Flask: minimalista. Django REST: bateria inclusa, mais verboso.',
+            note: 'FastAPI gera documentação OpenAPI automaticamente a partir das type hints. Zero boilerplate de documentação.',
+          },
+        ],
+        tags: ['FastAPI', 'async', 'APIRouter', 'Response Model', 'OpenAPI'],
+      },
+      {
+        title: 'Pydantic v2',
+        badge: 'intro',
+        badgeLabel: 'introdução',
+        desc: 'Validação de dados, serialização, settings',
+        projectContext: 'BaseModel para request/response, BaseSettings para .env',
+        study: [
+          'BaseModel: Field(), validators, model_validator',
+          '@field_validator e @model_validator (v2 API)',
+          'Serialização: model.model_dump(), model_json()',
+          'BaseSettings com pydantic-settings para .env',
+          'Nested models e lista de modelos',
+          'Alias e serialização customizada',
+          'model_config: frozen, str_strip_whitespace, validate_assignment',
+        ],
+        deep: [
+          {
+            title: 'Pydantic v2 — diferenças da v1',
+            desc: 'v2 reescrito em Rust, 5-50x mais rápido. API mudou: @validator → @field_validator, .dict() → .model_dump().',
+            note: 'Cuidado ao migrar: muitas bibliotecas ainda usam v1. Checar compatibilidade antes de atualizar.',
+          },
+        ],
+        tags: ['Pydantic', 'BaseModel', 'Validação', 'BaseSettings', 'Serialização'],
+      },
+      {
+        title: 'SQLAlchemy 2.0 + Alembic',
+        badge: 'intro',
+        badgeLabel: 'introdução',
+        desc: 'ORM moderno, async, migrations',
+        projectContext: 'Modelos com relacionamentos e migrations versionadas',
+        study: [
+          'SQLAlchemy 2.0: DeclarativeBase, Mapped[], mapped_column()',
+          'AsyncSession para queries assíncronas',
+          'Relacionamentos: relationship(), back_populates',
+          'Alembic: alembic init, revision, upgrade, downgrade',
+          'Repository pattern com SQLAlchemy',
+          'Paginação: limit(), offset(), count()',
+        ],
+        deep: [
+          {
+            title: 'SQLAlchemy 2.0 vs 1.x — mudanças',
+            desc: '2.0 introduz Mapped[] para typing, remove Session.execute() legado, session.scalars() retorna objetos diretamente.',
+            note: 'Usar AsyncSession com asyncpg para PostgreSQL assíncrono real. Não misturar sync e async session.',
+          },
+        ],
+        tags: ['SQLAlchemy', 'Alembic', 'async', 'Mapped', 'ORM'],
+      },
+      {
+        title: 'Autenticação com FastAPI',
+        badge: 'pro',
+        badgeLabel: 'profissional',
+        desc: 'JWT, OAuth2, Depends para injeção',
+        projectContext: 'Login com JWT e rotas protegidas via Depends',
+        study: [
+          'OAuth2PasswordBearer e Security() no FastAPI',
+          'Depends() — injeção de dependências do FastAPI',
+          'python-jose para JWT: criar e validar tokens',
+          'passlib para hash de senha com bcrypt',
+          'Middleware de autenticação vs Depends por rota',
+          'Refresh token flow',
+        ],
+        deep: [
+          {
+            title: 'Depends() — DI no FastAPI',
+            desc: 'Depends é o sistema de injeção nativo. Pode depender de outros Depends. Compartilha sessão de banco por request.',
+            note: 'Padrão: get_db() como Depends retorna AsyncSession. Yield fecha a sessão após a resposta. Limpo e testável.',
+          },
+        ],
+        tags: ['JWT', 'OAuth2', 'Depends', 'passlib', 'bcrypt'],
+      },
+    ],
+  },
+
+  {
+    phase: 'Etapa 3',
+    name: 'Qualidade e testes',
+    projectNote: 'API confiável com cobertura de testes e análise estática',
+    nodes: [
+      {
+        title: 'pytest — testes unitários',
+        badge: 'quality',
+        badgeLabel: 'qualidade',
+        desc: 'Fixtures, markers, parametrize, mocks',
+        projectContext: 'Testar services e validators com pytest',
+        study: [
+          'pytest: test discovery, assert nativo',
+          'Fixtures: @pytest.fixture, escopo (function, module, session)',
+          '@pytest.mark.parametrize — múltiplos casos',
+          'pytest.raises() para testar exceções',
+          'monkeypatch e mocker (pytest-mock) para mocks',
+          'conftest.py — fixtures compartilhadas',
+        ],
+        deep: [
+          {
+            title: 'Fixture scope — reutilização e isolamento',
+            desc: 'function: nova a cada teste. module: compartilhada no módulo. session: uma vez por execução. Trade-off: velocidade vs isolamento.',
+            note: 'Banco de dados em memória: scope=session para criar uma vez, rollback por teste para isolamento. Melhor de dois mundos.',
+          },
+          {
+            title: 'pytest vs unittest',
+            desc: 'pytest: mais simples, assert nativo, fixtures poderosas. unittest: verbose, boilerplate, mas stdlib.',
+            note: 'pytest roda testes unittest também. Migração gradual é possível. Novo projeto sempre com pytest.',
+          },
+        ],
+        tags: ['pytest', 'Fixtures', 'parametrize', 'monkeypatch', 'conftest'],
+      },
+      {
+        title: 'Testes de integração com HTTPX',
+        badge: 'quality',
+        badgeLabel: 'qualidade',
+        desc: 'Testar endpoints FastAPI end-to-end',
+        projectContext: 'POST /login → token → GET /me com auth',
+        study: [
+          'TestClient e AsyncClient do FastAPI/HTTPX',
+          'app.dependency_overrides para substituir Depends em testes',
+          'Banco de teste isolado com SQLite ou PostgreSQL de teste',
+          'Fixtures para criar usuários e dados de seed',
+          'Testar autenticação: headers, cookies, status codes',
+          'anyio e pytest-asyncio para testes assíncronos',
+        ],
+        deep: [
+          {
+            title: 'dependency_overrides — mockando Depends',
+            desc: 'FastAPI permite substituir qualquer Depends por outra função. Ideal para trocar banco real por banco de teste.',
+            note: 'Padrão: override get_db() para retornar sessão de banco de teste. Sem tocar no código de produção.',
+          },
+        ],
+        tags: ['HTTPX', 'TestClient', 'dependency_overrides', 'pytest-asyncio', 'anyio'],
+      },
+      {
+        title: 'Qualidade e linting',
+        badge: 'quality',
+        badgeLabel: 'qualidade',
+        desc: 'Ruff, black, pre-commit, coverage',
+        projectContext: 'Pipeline de qualidade com Ruff e pre-commit no projeto',
+        study: [
+          'Ruff — linter e formatter ultrarrápido (substitui flake8, isort)',
+          'black — formatter opinionado',
+          'pre-commit framework: hooks de qualidade antes do commit',
+          'pytest-cov para cobertura de código',
+          'Bandit — análise de segurança estática',
+          'pyproject.toml: configurar todos em um lugar',
+        ],
+        deep: [
+          {
+            title: 'Ruff — o substituto de múltiplas ferramentas',
+            desc: 'Ruff em Rust substitui flake8, pylint, isort, pyupgrade e mais. 10-100x mais rápido. Uma ferramenta, toda a qualidade.',
+            note: 'Configurar no pyproject.toml: [tool.ruff]. Selecionar rule sets: E, F, I, N, UP. Ativar fix automático no CI.',
+          },
+        ],
+        tags: ['Ruff', 'black', 'pre-commit', 'pytest-cov', 'Bandit'],
+      },
+    ],
+  },
+
+  {
+    phase: 'Etapa 4',
+    name: 'Data Engineering',
+    projectNote: 'Pipelines de dados robustos e eficientes',
+    nodes: [
+      {
+        title: 'pandas e polars',
+        badge: 'pro',
+        badgeLabel: 'profissional',
+        desc: 'Manipulação de dados tabulares',
+        projectContext: 'ETL de dados CSV/JSON para banco estruturado',
+        study: [
+          'pandas: DataFrame, Series, operações básicas',
+          'Leitura: read_csv(), read_json(), read_parquet()',
+          'Transformações: merge(), groupby(), pivot_table()',
+          'Limpeza: dropna(), fillna(), astype()',
+          'polars como alternativa mais rápida e lazy',
+          'Diferença entre pandas e polars: eager vs lazy API',
+        ],
+        deep: [
+          {
+            title: 'polars vs pandas — quando migrar',
+            desc: 'polars é 10-100x mais rápido que pandas. API lazy evita computação desnecessária. Multithreaded nativamente.',
+            note: 'Para novos projetos de dados: considerar polars. Migração de pandas: API similar mas não idêntica. Vale o esforço em volume alto.',
+          },
+        ],
+        tags: ['pandas', 'polars', 'DataFrame', 'ETL', 'Parquet'],
+      },
+      {
+        title: 'Pipelines com Prefect/Airflow',
+        badge: 'pro',
+        badgeLabel: 'profissional',
+        desc: 'Orquestração de workflows de dados',
+        projectContext: 'Pipeline diário de ingestão e transformação de dados',
+        study: [
+          'Airflow: DAG, Task, Operator, trigger',
+          'Prefect: Flow, Task, deployment — mais Pythônico',
+          'Dependência entre tasks: upstream/downstream',
+          'Retry e alertas em falha',
+          'Parametrização de pipelines',
+          'Monitoramento: logs, duração, SLA',
+        ],
+        deep: [
+          {
+            title: 'Prefect vs Airflow',
+            desc: 'Airflow: líder de mercado, verbose, requer DAG estruturada. Prefect: código Python puro, mais simples, melhor DX.',
+            note: 'Para novos projetos: Prefect 2.x tem curva de aprendizado menor. Airflow é mais presente em empresas estabelecidas.',
+          },
+        ],
+        tags: ['Prefect', 'Airflow', 'DAG', 'ETL', 'Pipeline', 'Orquestração'],
+      },
+      {
+        title: 'Armazenamento e formatos',
+        badge: 'pro',
+        badgeLabel: 'profissional',
+        desc: 'Parquet, Delta Lake, data warehouse',
+        projectContext: 'Persistir dados transformados em Parquet no S3',
+        study: [
+          'Parquet — formato colunar, compressão, particionamento',
+          'pyarrow e fastparquet para leitura/escrita',
+          'Delta Lake — ACID em data lakes',
+          'S3 como armazenamento de data lake',
+          'BigQuery e Snowflake — conceito e uso',
+          'dbt para transformação no warehouse',
+        ],
+        deep: [
+          {
+            title: 'Por que Parquet ao invés de CSV',
+            desc: 'Parquet: colunar (query só as colunas necessárias), comprimido (~5-10x menor), schema embutido, rápido.',
+            note: 'Anotar: CSV é linha a linha, sem tipo, sem compressão. Parquet é a escolha padrão em data engineering moderno.',
+          },
+        ],
+        tags: ['Parquet', 'pyarrow', 'Delta Lake', 'S3', 'dbt', 'Data Lake'],
+      },
+    ],
+  },
+
+  {
+    phase: 'Etapa 5',
+    name: 'Machine Learning',
+    projectNote: 'Modelos treinados, avaliados e servidos em produção',
+    nodes: [
+      {
+        title: 'scikit-learn',
+        badge: 'pro',
+        badgeLabel: 'profissional',
+        desc: 'Modelos clássicos, pipelines, avaliação',
+        projectContext: 'Classificador de intenção de usuário na API',
+        study: [
+          'API uniforme: fit(), predict(), transform()',
+          'Modelos: LinearRegression, LogisticRegression, RandomForest, GradientBoosting',
+          'Pipeline: encadear pré-processamento e modelo',
+          'Métricas: accuracy, precision, recall, F1, AUC-ROC',
+          'Cross-validation: cross_val_score, StratifiedKFold',
+          'GridSearchCV e RandomizedSearchCV para hyperparameter tuning',
+        ],
+        deep: [
+          {
+            title: 'Viés vs variância — trade-off fundamental',
+            desc: 'Alto viés = underfitting (modelo simples demais). Alta variância = overfitting (memoriza treino, falha no teste).',
+            note: 'Regularização (L1/L2) controla variância. Mais dados ou modelo mais complexo reduz viés. Cross-validation detecta o problema.',
+          },
+          {
+            title: 'sklearn Pipeline',
+            desc: 'Encadeia pré-processamento + modelo. Aplica fit() só no treino, transform() no teste automaticamente. Evita data leakage.',
+            note: 'Anotar: fazer transform() no conjunto de teste com parâmetros do treino (não re-fit). Pipeline garante isso automaticamente.',
+          },
+        ],
+        tags: ['scikit-learn', 'Pipeline', 'Cross-validation', 'RandomForest', 'GridSearch'],
+      },
+      {
+        title: 'Feature Engineering',
+        badge: 'pro',
+        badgeLabel: 'profissional',
+        desc: 'Transformação de dados para ML',
+        projectContext: 'Extrair e selecionar features relevantes para o modelo',
+        study: [
+          'Encoding: OneHotEncoder, OrdinalEncoder, TargetEncoder',
+          'Scaling: StandardScaler, MinMaxScaler, RobustScaler',
+          'Imputação de valores faltantes',
+          'Feature selection: SelectKBest, RFE, correlação',
+          'Criação de features: interações, binning, log transform',
+          'Detecção e tratamento de outliers',
+        ],
+        deep: [
+          {
+            title: 'Data leakage — erro silencioso mais comum',
+            desc: 'Vazar informação do futuro no treino. Causas: normalizar antes de split, target encoding sem CV, features temporais erradas.',
+            note: 'Sempre dividir treino/teste ANTES de qualquer transformação. Pipeline do sklearn garante essa ordem automaticamente.',
+          },
+        ],
+        tags: ['Feature Engineering', 'Encoding', 'Scaling', 'Imputação', 'Outliers'],
+      },
+      {
+        title: 'MLflow e rastreamento de experimentos',
+        badge: 'new',
+        badgeLabel: 'stack atual',
+        desc: 'Tracking, model registry, serving',
+        projectContext: 'Registrar métricas e versionar modelos treinados',
+        study: [
+          'MLflow Tracking: log_param(), log_metric(), log_artifact()',
+          'Experimentos e runs — organização',
+          'MLflow Model Registry: versioning e staging',
+          'mlflow.sklearn.log_model() e carregamento',
+          'MLflow UI para comparar runs',
+          'Servir modelo com mlflow models serve',
+        ],
+        deep: [
+          {
+            title: 'Reprodutibilidade em ML',
+            desc: 'Mesmo dado + mesmo código + mesmos hiperparâmetros = mesmo resultado. Depende de seed, versão de lib, hardware.',
+            note: 'Anotar o que logar: random_state, versão das libs, hash do dataset, configuração completa. MLflow automatiza isso.',
+          },
+        ],
+        tags: ['MLflow', 'Experiment Tracking', 'Model Registry', 'Reprodutibilidade'],
+      },
+    ],
+  },
+
+  {
+    phase: 'Etapa 6',
+    name: 'LLMs e IA generativa',
+    projectNote: 'Integrar modelos de linguagem em aplicações reais',
+    nodes: [
+      {
+        title: 'LangChain e LLM APIs',
+        badge: 'new',
+        badgeLabel: 'stack atual',
+        desc: 'Chains, prompts, agentes, tools',
+        projectContext: 'Chatbot com histórico de conversa e ferramentas',
+        study: [
+          'OpenAI API e Anthropic API — conceitos e SDKs',
+          'LangChain: LLM, ChatModel, PromptTemplate, Chain',
+          'Memória: ConversationBufferMemory, ConversationSummaryMemory',
+          'Tools e Agents — LLM usando ferramentas externas',
+          'LangChain Expression Language (LCEL)',
+          'Tokens, custo e rate limiting',
+        ],
+        deep: [
+          {
+            title: 'Agentes vs Chains — quando usar',
+            desc: 'Chain: fluxo fixo, determinístico, mais rápido. Agent: LLM decide próxima ação, mais flexível, não-determinístico.',
+            note: 'Para produção: preferir chains quando o fluxo é conhecido. Agents para tarefas abertas. Agente = loops = custo imprevisível.',
+          },
+        ],
+        tags: ['LangChain', 'OpenAI', 'Anthropic', 'Agents', 'LCEL', 'Tools'],
+      },
+      {
+        title: 'RAG — Retrieval-Augmented Generation',
+        badge: 'new',
+        badgeLabel: 'stack atual',
+        desc: 'Busca semântica + geração com contexto',
+        projectContext: 'Responder perguntas sobre documentos privados',
+        study: [
+          'RAG flow: pergunta → embedding → busca → contexto → LLM',
+          'Embeddings: text-embedding-3-small (OpenAI), sentence-transformers',
+          'Vector stores: FAISS, ChromaDB, pgvector',
+          'Chunking strategy — como dividir documentos',
+          'Reranking para melhorar precisão',
+          'Avaliação de RAG: RAGAS framework',
+        ],
+        deep: [
+          {
+            title: 'Chunking strategy importa muito',
+            desc: 'Chunk muito pequeno: perde contexto. Muito grande: dilui o sinal. Overlap entre chunks: preserva continuidade.',
+            note: 'Anotar estratégias: fixed size, recursive character splitter, semantic splitter. Testar com RAGAS para medir qualidade.',
+          },
+          {
+            title: 'Avaliação de RAG com RAGAS',
+            desc: 'RAGAS mede: faithfulness (resposta fiel ao contexto), answer_relevancy, context_precision, context_recall.',
+            note: 'Sem métricas, RAG é caixa preta. RAGAS permite iterar: mudar chunking, embedding, top-K e medir impacto.',
+          },
+        ],
+        tags: ['RAG', 'Embeddings', 'Vector DB', 'ChromaDB', 'FAISS', 'RAGAS'],
+      },
+      {
+        title: 'LLMs em produção',
+        badge: 'new',
+        badgeLabel: 'stack atual',
+        desc: 'Caching, streaming, observabilidade, custo',
+        projectContext: 'API com LLM sem explodir o custo em produção',
+        study: [
+          'Semantic caching: cache por similaridade de pergunta',
+          'Streaming de resposta com Server-Sent Events',
+          'LangSmith para rastreamento de chains e agentes',
+          'Guardrails: validar input e output do LLM',
+          'Prompt injection — ataques e defesas',
+          'Estratégias de redução de custo: prompt compacto, modelo menor',
+        ],
+        deep: [
+          {
+            title: 'Prompt injection — principal risco de segurança',
+            desc: 'Input malicioso que modifica o comportamento do prompt. Sem defesa, usuário pode manipular o LLM.',
+            note: 'Defesas: separar instruções de dados (system vs user), validar output, não executar código do LLM diretamente.',
+          },
+        ],
+        tags: ['LangSmith', 'Streaming', 'Guardrails', 'Prompt Injection', 'Custo LLM'],
+      },
+    ],
+  },
+];
