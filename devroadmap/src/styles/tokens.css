@@ -1,0 +1,73 @@
+:root {
+  --bg:                #f7f6f2;
+  --surface:           #ffffff;
+  --border:            #e2e0d8;
+  --border-hover:      #c8c5b8;
+  --text-primary:      #1a1917;
+  --text-secondary:    #6b6860;
+  --text-muted:        #a8a59e;
+  --connector:         #d0cdc4;
+  --panel-bg:          #ffffff;
+  --node-done:         #2d6a4f;
+  --node-done-bg:      #d8f3dc;
+  --tag-bg:            #f0ede6;
+  --tag-text:          #5a5750;
+  --highlight-deep:    #4a2040;
+  --highlight-deep-bg: #f5eaf5;
+  --badge-intro-bg:    #e8e6e0;
+  --badge-intro-text:  #3a3830;
+  --badge-quality-bg:  #d8f3dc;
+  --badge-quality-text:#2d6a4f;
+  --badge-pro-bg:      #fdf1ee;
+  --badge-pro-text:    #c8553d;
+  --badge-adv-bg:      #ede8f5;
+  --badge-adv-text:    #5a3e8f;
+  --badge-new-border:  #c8c5b8;
+  --badge-new-text:    #a8a59e;
+  --step-size:         32px;
+  --line-color:        #d0cdc4;
+  --step-bg:           #ffffff;
+  --step-border:       #d0cdc4;
+  --shadow-node:       rgba(0, 0, 0, 0.05);
+  --shadow-overlay:    rgba(20, 18, 16, 0.35);
+  --font-sans:         'Geist', sans-serif;
+  --font-mono:         'DM Mono', monospace;
+
+  --color-java:   #E76F00;
+  --color-node:   #3D9970;
+  --color-python: #3B7FCC;
+  --color-go:     #00ACD7;
+}
+
+[data-theme="dark"] {
+  --bg:                #111110;
+  --surface:           #1c1b19;
+  --border:            #2e2c28;
+  --border-hover:      #4a4740;
+  --text-primary:      #f0ede6;
+  --text-secondary:    #9a9790;
+  --text-muted:        #5a5750;
+  --connector:         #2e2c28;
+  --panel-bg:          #1c1b19;
+  --node-done:         #5ec98a;
+  --node-done-bg:      #0e2a1a;
+  --tag-bg:            #252420;
+  --tag-text:          #9a9790;
+  --highlight-deep:    #c49fd4;
+  --highlight-deep-bg: #1a0e20;
+  --badge-intro-bg:    #2a2820;
+  --badge-intro-text:  #b0ada4;
+  --badge-quality-bg:  #0e2a1a;
+  --badge-quality-text:#5ec98a;
+  --badge-pro-bg:      #211510;
+  --badge-pro-text:    #e8816a;
+  --badge-adv-bg:      #1e1428;
+  --badge-adv-text:    #a07acc;
+  --badge-new-border:  #4a4740;
+  --badge-new-text:    #5a5750;
+  --line-color:        #2e2c28;
+  --step-bg:           #1c1b19;
+  --step-border:       #3a3830;
+  --shadow-node:       rgba(0, 0, 0, 0.25);
+  --shadow-overlay:    rgba(0, 0, 0, 0.6);
+}
