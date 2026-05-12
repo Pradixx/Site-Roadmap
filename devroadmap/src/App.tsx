@@ -1,5 +1,20 @@
-function App() {
-  return <div>App</div>
-}
+import { createBrowserRouter, RouterProvider } from 'react-router-dom';
+import Layout from '@/components/Layout';
+import Home from '@/pages/Home';
+import Roadmap from '@/pages/Roadmap';
+import '@/styles/global.css';
 
-export default App
+const router = createBrowserRouter([
+  {
+    path: '/',
+    element: <Layout />,
+    children: [
+      { index: true, element: <Home /> },
+      { path: ':roadmapId', element: <Roadmap /> },
+    ],
+  },
+]);
+
+export default function App() {
+  return <RouterProvider router={router} />;
+}
