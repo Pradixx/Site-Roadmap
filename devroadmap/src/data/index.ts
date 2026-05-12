@@ -1,4 +1,19 @@
-import { RoadmapMeta } from './types';
+import type { RoadmapMeta, Phase } from './types';
+import { javaPhases } from './java';
+import { nodePhases } from './node';
+import { pythonPhases } from './python';
+import { goPhases } from './go';
+
+const phasesMap: Record<string, Phase[]> = {
+  java: javaPhases,
+  node: nodePhases,
+  python: pythonPhases,
+  go: goPhases,
+};
+
+export function getPhases(id: string): Phase[] | null {
+  return phasesMap[id] ?? null;
+}
 
 export const roadmaps: RoadmapMeta[] = [
   {
