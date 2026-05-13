@@ -264,3 +264,33 @@
   background: var(--tag-bg);
   color: var(--tag-text);
 }
+
+/* ── Mobile: bottom sheet ─────────────────────── */
+@keyframes slideUp {
+  from { transform: translateY(100%); }
+  to   { transform: translateY(0); }
+}
+
+@keyframes slideDown {
+  from { transform: translateY(0); }
+  to   { transform: translateY(100%); }
+}
+
+@media (max-width: 640px) {
+  .drawer {
+    top: auto;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 88dvh;
+    border-left: none;
+    border-top: 1px solid var(--border);
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    animation-name: slideUp;
+  }
+
+  .drawerOut {
+    animation-name: slideDown;
+  }
+}
