@@ -1,13 +1,13 @@
-import { useState } from 'react';
 import { Link, useParams, Navigate } from 'react-router-dom';
 import { roadmaps, getPhases } from '@/data/index';
-import type { Node } from '@/data/types';
+import { useDrawer } from '@/hooks/useDrawer';
 import PhaseSection from '@/components/PhaseSection';
+import TopicDrawer from '@/components/TopicDrawer';
 import styles from './Roadmap.module.css';
 
 export default function Roadmap() {
   const { roadmapId } = useParams<{ roadmapId: string }>();
-  const [_selectedNode, setSelectedNode] = useState<Node | null>(null);
+  const { node, isOpen, isClosing, open, close } = useDrawer();
 
   const meta = roadmaps.find((r) => r.id === roadmapId);
   const phases = roadmapId ? getPhases(roadmapId) : null;
@@ -45,10 +45,14 @@ export default function Roadmap() {
             phase={phase}
             index={i}
             isLast={i === phases.length - 1}
-            onSelect={setSelectedNode}
+            onSelect={open}
           />
         ))}
       </div>
+
+      {isOpen && node && (
+        <TopicDrawer node={node} isClosing={isClosing} onClose={close} />
+      )}
     </div>
   );
 }
