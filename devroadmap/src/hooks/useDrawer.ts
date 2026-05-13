@@ -26,13 +26,22 @@ export function useDrawer(): UseDrawerReturn {
     }, 220);
   }, []);
 
+  // Bloqueia o scroll da página enquanto o drawer estiver aberto
+  useEffect(() => {
+    if (node) {
+      document.body.style.overflow = 'hidden';
+    } else {
+      document.body.style.overflow = '';
+    }
+    return () => { document.body.style.overflow = ''; };
+  }, [node]);
+
+  // Fecha com Escape
   useEffect(() => {
     if (!node) return;
-
     function onKeyDown(e: KeyboardEvent) {
       if (e.key === 'Escape') close();
     }
-
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
   }, [node, close]);
