@@ -6,10 +6,34 @@
   padding: 16px 18px;
   background: var(--surface);
   border: 1px solid var(--border);
+  border-left-width: 3px;
   border-radius: var(--radius-md);
   text-align: left;
   cursor: pointer;
-  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s;
+  transition: border-color 0.15s, box-shadow 0.15s, transform 0.15s, background 0.15s;
+  width: 100%;
+}
+
+/* ── Status variants ──────────────────────────── */
+.statusProgress {
+  border-left-color: #d97706;
+  background: color-mix(in srgb, #d97706 5%, var(--surface));
+}
+
+.statusDone {
+  border-left-color: var(--node-done);
+  background: var(--node-done-bg);
+}
+
+.statusDone .title {
+  color: var(--node-done);
+}
+
+/* ── Top row ──────────────────────────────────── */
+.topRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
   width: 100%;
 }
 
@@ -64,4 +88,18 @@
   font-size: 0.8rem;
   color: var(--text-secondary);
   line-height: 1.4;
+}
+
+.checkmark {
+  font-size: 0.8rem;
+  color: var(--node-done);
+  font-weight: 600;
+}
+
+.progressDot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: #d97706;
+  flex-shrink: 0;
 }
