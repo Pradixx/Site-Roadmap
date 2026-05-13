@@ -1,10 +1,12 @@
-import type { Node } from '@/data/types';
+import type { Node, NodeStatus } from '@/data/types';
 import styles from './TopicDrawer.module.css';
 
 interface Props {
   node: Node;
+  status: NodeStatus;
   isClosing: boolean;
   onClose: () => void;
+  onStatusChange: (status: NodeStatus) => void;
 }
 
 const badgeClass: Record<Node['badge'], string> = {
@@ -15,7 +17,13 @@ const badgeClass: Record<Node['badge'], string> = {
   new:      styles.badgeNew,
 };
 
-export default function TopicDrawer({ node, isClosing, onClose }: Props) {
+const STATUS_OPTIONS: { value: NodeStatus; label: string }[] = [
+  { value: 'none',     label: 'Não iniciado' },
+  { value: 'progress', label: 'Em andamento' },
+  { value: 'done',     label: 'Concluído' },
+];
+
+export default function TopicDrawer({ node, status, isClosing, onClose, onStatusChange }: Props) {
   return (
     <>
       <div
@@ -49,6 +57,22 @@ export default function TopicDrawer({ node, isClosing, onClose }: Props) {
         </header>
 
         <div className={styles.body}>
+          {/* ── Status control ─────────────────── */}
+          <div className={styles.statusControl}>
+            {STATUS_OPTIONS.map((opt) => (
+              <button
+                key={opt.value}
+                type="button"
+                className={`${styles.statusBtn} ${styles[`status_${opt.value}`]} ${status === opt.value ? styles.statusActive : ''}`}
+                onClick={() => onStatusChange(opt.value)}
+              >
+                {opt.value === 'done' && status === 'done' && '✓ '}
+                {opt.label}
+              </button>
+            ))}
+          </div>
+
+          {/* ── O que estudar ──────────────────── */}
           <section className={styles.section}>
             <h3 className={styles.sectionTitle}>O que estudar</h3>
             <ul className={styles.studyList}>
@@ -61,6 +85,7 @@ export default function TopicDrawer({ node, isClosing, onClose }: Props) {
             </ul>
           </section>
 
+          {/* ── Aprofundar ─────────────────────── */}
           {node.deep.length > 0 && (
             <section className={styles.section}>
               <h3 className={styles.sectionTitle}>Aprofundar</h3>
@@ -78,6 +103,7 @@ export default function TopicDrawer({ node, isClosing, onClose }: Props) {
             </section>
           )}
 
+          {/* ── No projeto ─────────────────────── */}
           {node.projectContext && (
             <section className={styles.section}>
               <h3 className={styles.sectionTitle}>No projeto</h3>
@@ -85,6 +111,7 @@ export default function TopicDrawer({ node, isClosing, onClose }: Props) {
             </section>
           )}
 
+          {/* ── Tags ───────────────────────────── */}
           {node.tags.length > 0 && (
             <div className={styles.tags}>
               {node.tags.map((tag) => (
