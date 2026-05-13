@@ -71,6 +71,10 @@
   background: var(--border-hover);
 }
 
+.statDone {
+  color: var(--node-done);
+}
+
 .description {
   font-size: 0.9rem;
   color: var(--text-secondary);
