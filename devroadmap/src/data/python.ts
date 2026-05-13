@@ -1,4 +1,4 @@
-import { Phase } from './types';
+import type { Phase } from './types';
 
 export const pythonPhases: Phase[] = [
   {
