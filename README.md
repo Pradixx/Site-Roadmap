@@ -1,86 +1,67 @@
-# Backend Java Roadmap
+# devroadmap
 
-Trilha de aprendizado de backend com Java + Spring Boot, evoluindo junto a um projeto prático: a **ConstituiçãoAPI** — plataforma de aprendizado da Constituição Federal Brasileira.
+Trilhas de aprendizado interativas para quem quer dominar desenvolvimento backend — do zero ao nível profissional.
 
-O site funciona como um roadmap interativo no estilo [roadmap.sh](https://roadmap.sh): cada tópico mostra o que pesquisar, o que aprofundar e como aplicar no projeto central.
+Inspirado no [roadmap.sh](https://roadmap.sh), mas com foco em profundidade: cada tópico traz o que estudar, o que aprofundar e como aplicar em um projeto real.
 
 ---
 
-## Demonstração
+## Roadmaps disponíveis
 
-Abra o `index.html` diretamente no navegador — nenhuma instalação necessária.
-
-```
-roadmap/
-├── index.html    # estrutura da página
-├── styles.css    # tema claro e escuro, responsivo
-├── data.js       # todo o conteúdo do roadmap
-└── main.js       # renderização e interatividade
-```
+| Linguagem | Etapas | Tópicos |
+|-----------|--------|---------|
+| Java + Spring Boot | 7 | 28 |
+| Node.js | 6 | 20 |
+| Python | 6 | 20 |
+| Go | 5 | 17 |
 
 ---
 
 ## Funcionalidades
 
-- **7 etapas** de aprendizado em ordem de evolução
-- **Painel lateral** ao clicar em qualquer tópico — mostra o que estudar e o que aprofundar para anotar no caderno
-- **Tema claro e escuro** com preferência salva no navegador
-- **Responsivo** — funciona em mobile e desktop
-- **Projeto central integrado** — cada tópico tem um exemplo de aplicação na ConstituiçãoAPI
+- **Trilha por fases** — tópicos organizados em etapas de evolução com linha conectora visual
+- **Painel de detalhes** — ao clicar em qualquer tópico, abre um drawer com:
+  - Lista do que estudar
+  - Itens de aprofundamento com notas para o caderno
+  - Contexto de aplicação em projeto real
+- **Progresso persistido** — marque tópicos como *não iniciado*, *em andamento* ou *concluído*; o progresso fica salvo no navegador
+- **Tema claro e escuro** — toggle com preferência salva, respeita a configuração do sistema
+- **Responsivo** — drawer vira bottom sheet no mobile
 
 ---
 
-## Estrutura do roadmap
+## Stack
 
-| Etapa | Foco | Exemplos de tópicos |
-|-------|------|---------------------|
-| 1 | Fundamentos Java | Java 17+, SOLID, Design Patterns, Clean Code |
-| 2 | API REST sólida | CRUD, DTOs, validação, exceções, JPA |
-| 3 | Qualidade | Testes unitários, controller, integração, Swagger |
-| 4 | Profissionalização | Spring Security + JWT, Redis, Docker, Logs |
-| 5 | Integração e cloud | CI/CD, Kafka, AWS, integração entre APIs |
-| 6 | Design e arquitetura | GraphQL, gRPC, microserviços, System Design |
-| 7 | Stack atual e IA | Kubernetes, Spring AI, Observabilidade, NoSQL |
+- React 19 + TypeScript
+- Vite 8
+- React Router 7
+- CSS Modules — zero dependência de UI externa
 
 ---
 
-## Projeto central — ConstituiçãoAPI
+## Como rodar
 
-Plataforma backend de aprendizado da Constituição Federal. Cada tópico do roadmap tem um exemplo de aplicação direta nesse projeto.
+```bash
+cd devroadmap
+npm install
+npm run dev
+```
 
-**Funcionalidades planejadas:**
-- Servir artigos e capítulos da CF
-- Quizzes por tema
-- Progresso por usuário autenticado
-- Busca semântica via Spring AI + RAG
-- Notificações assíncronas via Kafka
-
-**Stack:**
-- Java 17+ / Spring Boot 3
-- PostgreSQL + Spring Data JPA
-- Redis (cache)
-- Docker + docker-compose
-- GitHub Actions (CI/CD)
-- AWS EC2 / S3
+Acesse `http://localhost:5173`
 
 ---
 
-## Como usar
+## Estrutura do projeto
 
-1. Clone ou baixe o repositório
-2. Abra `index.html` no navegador
-3. Clique em qualquer tópico para ver detalhes
-4. Use o toggle **claro / escuro** no canto superior direito
-
-Não há dependências externas além das fontes carregadas via Google Fonts.
-
----
-
-## Tecnologias do site
-
-- HTML, CSS e JavaScript puros — sem framework
-- Fontes: Instrument Serif, DM Mono, Geist (Google Fonts)
-- Tema persistido via `localStorage`
+```
+devroadmap/
+└── src/
+    ├── components/       # Layout, RoadmapCard, PhaseSection, TopicNode, TopicDrawer...
+    ├── data/             # Conteúdo dos roadmaps (java, node, python, go)
+    ├── hooks/            # useDrawer, useProgress, useTheme
+    ├── pages/            # Home, Roadmap
+    └── styles/           # tokens.css, reset.css, global.css
+```
 
 ---
 
